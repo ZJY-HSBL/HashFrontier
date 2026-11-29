@@ -1,0 +1,4 @@
+ratio,candidates,exp_pass,peel_pass,xor_pass,structural_impossible,subsets,product_pair_checks
+half,180,0,0,4,40,3414840,0
+three_quarters,180,0,57,82,0,3414840,23099744
+near,180,11,117,142,0,3414840,35425440

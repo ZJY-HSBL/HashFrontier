@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="310">
+<rect width="700" height="310" fill="white"/>
+<text x="20" y="26" font-family="sans-serif" font-size="17">Finite certificates (180 candidates per ratio)</text>
+<path d="M50 45 V240 H680" stroke="#555" fill="none"/>
+<rect x="75" y="240.0" width="36" height="0.0" fill="#34588c"/>
+<text x="93" y="232.0" text-anchor="middle" font-size="12">0</text>
+<rect x="125" y="240.0" width="36" height="0.0" fill="#408d79"/>
+<text x="143" y="232.0" text-anchor="middle" font-size="12">0</text>
+<rect x="175" y="236.0" width="36" height="4.0" fill="#9276af"/>
+<text x="193" y="228.0" text-anchor="middle" font-size="12">4</text>
+<text x="125" y="260" text-anchor="middle" font-size="12">half</text>
+<rect x="285" y="240.0" width="36" height="0.0" fill="#34588c"/>
+<text x="303" y="232.0" text-anchor="middle" font-size="12">0</text>
+<rect x="335" y="183.0" width="36" height="57.0" fill="#408d79"/>
+<text x="353" y="175.0" text-anchor="middle" font-size="12">57</text>
+<rect x="385" y="158.0" width="36" height="82.0" fill="#9276af"/>
+<text x="403" y="150.0" text-anchor="middle" font-size="12">82</text>
+<text x="335" y="260" text-anchor="middle" font-size="12">three_quarters</text>
+<rect x="495" y="229.0" width="36" height="11.0" fill="#34588c"/>
+<text x="513" y="221.0" text-anchor="middle" font-size="12">11</text>
+<rect x="545" y="123.0" width="36" height="117.0" fill="#408d79"/>
+<text x="563" y="115.0" text-anchor="middle" font-size="12">117</text>
+<rect x="595" y="98.0" width="36" height="142.0" fill="#9276af"/>
+<text x="613" y="90.0" text-anchor="middle" font-size="12">142</text>
+<text x="545" y="260" text-anchor="middle" font-size="12">near</text>
+<text x="50" y="290" font-size="12">Left to right: local expansion, unique-neighbor, GF(2) independence</text></svg>

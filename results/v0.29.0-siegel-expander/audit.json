@@ -1,0 +1,38 @@
+{
+  "valid": true,
+  "rows": 540,
+  "subsets": 10244520,
+  "summary": [
+    {
+      "ratio": "half",
+      "candidates": 180,
+      "exp_pass": 0,
+      "peel_pass": 0,
+      "xor_pass": 4,
+      "structural_impossible": 40,
+      "subsets": 3414840,
+      "product_pair_checks": 0
+    },
+    {
+      "ratio": "three_quarters",
+      "candidates": 180,
+      "exp_pass": 0,
+      "peel_pass": 57,
+      "xor_pass": 82,
+      "structural_impossible": 0,
+      "subsets": 3414840,
+      "product_pair_checks": 23099744
+    },
+    {
+      "ratio": "near",
+      "candidates": 180,
+      "exp_pass": 11,
+      "peel_pass": 117,
+      "xor_pass": 142,
+      "structural_impossible": 0,
+      "subsets": 3414840,
+      "product_pair_checks": 35425440
+    }
+  ],
+  "finite_only": true
+}
