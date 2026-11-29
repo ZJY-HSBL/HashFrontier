@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320">
+<rect width="760" height="320" fill="white"/>
+<text x="25" y="30" font-size="18" font-family="Arial">Finite unique-neighbor certificates (90 candidates/group)</text>
+<path d="M55 55 V255 H735" stroke="#555" fill="none"/>
+<rect x="72" y="67.11111111111111" width="55" height="187.88888888888889" fill="#4279af"/>
+<text x="99" y="59.111111111111114" text-anchor="middle" font-size="12">89</text>
+<text x="99" y="275" text-anchor="middle" font-size="12">field4</text>
+<text x="99" y="291" text-anchor="middle" font-size="12">double</text>
+<rect x="182" y="255.0" width="55" height="0.0" fill="#4279af"/>
+<text x="209" y="247.0" text-anchor="middle" font-size="12">0</text>
+<text x="209" y="275" text-anchor="middle" font-size="12">field4</text>
+<text x="209" y="291" text-anchor="middle" font-size="12">half</text>
+<rect x="292" y="124.11111111111111" width="55" height="130.88888888888889" fill="#4279af"/>
+<text x="319" y="116.11111111111111" text-anchor="middle" font-size="12">62</text>
+<text x="319" y="275" text-anchor="middle" font-size="12">field4</text>
+<text x="319" y="291" text-anchor="middle" font-size="12">near</text>
+<rect x="402" y="67.11111111111111" width="55" height="187.88888888888889" fill="#4279af"/>
+<text x="429" y="59.111111111111114" text-anchor="middle" font-size="12">89</text>
+<text x="429" y="275" text-anchor="middle" font-size="12">mt</text>
+<text x="429" y="291" text-anchor="middle" font-size="12">double</text>
+<rect x="512" y="255.0" width="55" height="0.0" fill="#4279af"/>
+<text x="539" y="247.0" text-anchor="middle" font-size="12">0</text>
+<text x="539" y="275" text-anchor="middle" font-size="12">mt</text>
+<text x="539" y="291" text-anchor="middle" font-size="12">half</text>
+<rect x="622" y="119.88888888888889" width="55" height="135.11111111111111" fill="#4279af"/>
+<text x="649" y="111.88888888888889" text-anchor="middle" font-size="12">64</text>
+<text x="649" y="275" text-anchor="middle" font-size="12">mt</text>
+<text x="649" y="291" text-anchor="middle" font-size="12">near</text>
+</svg>

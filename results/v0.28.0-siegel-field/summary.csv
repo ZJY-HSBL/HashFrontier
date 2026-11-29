@@ -1,0 +1,7 @@
+method,ratio,candidates,passed,median_build_ns,rejected_draws
+field4,double,90,89,5536.0,557
+field4,half,90,0,5113.5,133
+field4,near,90,62,5437.0,400
+mt,double,90,89,4035.5,0
+mt,half,90,0,4011.0,0
+mt,near,90,64,4029.5,0

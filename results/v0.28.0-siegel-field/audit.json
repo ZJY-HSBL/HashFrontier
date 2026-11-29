@@ -1,0 +1,57 @@
+{
+  "valid": true,
+  "rows": 540,
+  "configurations": 54,
+  "finite_only": true,
+  "siegel_theorem_verified": false,
+  "summary": [
+    {
+      "method": "field4",
+      "ratio": "double",
+      "candidates": 90,
+      "passed": 89,
+      "median_build_ns": 5536.0,
+      "rejected_draws": 557
+    },
+    {
+      "method": "field4",
+      "ratio": "half",
+      "candidates": 90,
+      "passed": 0,
+      "median_build_ns": 5113.5,
+      "rejected_draws": 133
+    },
+    {
+      "method": "field4",
+      "ratio": "near",
+      "candidates": 90,
+      "passed": 62,
+      "median_build_ns": 5437.0,
+      "rejected_draws": 400
+    },
+    {
+      "method": "mt",
+      "ratio": "double",
+      "candidates": 90,
+      "passed": 89,
+      "median_build_ns": 4035.5,
+      "rejected_draws": 0
+    },
+    {
+      "method": "mt",
+      "ratio": "half",
+      "candidates": 90,
+      "passed": 0,
+      "median_build_ns": 4011.0,
+      "rejected_draws": 0
+    },
+    {
+      "method": "mt",
+      "ratio": "near",
+      "candidates": 90,
+      "passed": 64,
+      "median_build_ns": 4029.5,
+      "rejected_draws": 0
+    }
+  ]
+}
