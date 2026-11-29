@@ -148,3 +148,11 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   target_compile_options(hf_test_siegel_tensor_product PRIVATE -O2 -Wall -Wextra -Wpedantic)
 endif()
 add_test(NAME siegel_lemma6_tensor_product_oracle COMMAND hf_test_siegel_tensor_product)
+
+# Siegel 2004 post-Theorem 4 finite rank remapping (not full theorem).
+add_executable(hf_test_siegel_rank_graph tests/test_siegel_rank_graph.cpp)
+target_link_libraries(hf_test_siegel_rank_graph PRIVATE hashfrontier)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(hf_test_siegel_rank_graph PRIVATE -O2 -Wall -Wextra -Wpedantic)
+endif()
+add_test(NAME siegel_rank_remapping_and_graph_witnesses COMMAND hf_test_siegel_rank_graph)

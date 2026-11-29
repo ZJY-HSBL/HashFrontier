@@ -1,0 +1,54 @@
+name: Siegel 2004 post-Theorem 4 finite rank-remapped graph candidates
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'include/hashfrontier/siegel_rank_graph.hpp'
+      - 'tests/test_siegel_rank_graph.cpp'
+      - 'tests/test_siegel_rank_report.py'
+      - 'src/bench_siegel_rank_graph.cpp'
+      - 'scripts/report_siegel_rank_v027.py'
+      - '.github/workflows/siegel-rank-v027-cloud.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  finite-rank:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive rank mapping and graph witnesses
+        run: |
+          set -euo pipefail
+          mkdir -p results/v0.27.0-siegel-rank figures
+          g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Iinclude tests/test_siegel_rank_graph.cpp -o /tmp/srtest
+          /tmp/srtest | tee results/v0.27.0-siegel-rank/tests.log
+          python3 -m unittest discover -s tests -p test_siegel_rank_report.py -v
+      - name: Sanitize
+        run: |
+          g++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude tests/test_siegel_rank_graph.cpp -o /tmp/srsan
+          /tmp/srsan
+      - name: Measure all 540 candidates without selection bias
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -Iinclude src/bench_siegel_rank_graph.cpp -o /tmp/srbench
+          /tmp/srbench > results/v0.27.0-siegel-rank/raw.csv
+          python3 scripts/report_siegel_rank_v027.py results/v0.27.0-siegel-rank/raw.csv results/v0.27.0-siegel-rank
+          cp results/v0.27.0-siegel-rank/certification.svg figures/v0.27.0-siegel-rank-certification.svg
+          { date -u; uname -a; g++ --version | head -1; lscpu | grep -E 'Model name|Architecture|CPU\(s\)' | head -4; } > results/v0.27.0-siegel-rank/environment.txt
+          sha256sum include/hashfrontier/siegel_rank_graph.hpp src/bench_siegel_rank_graph.cpp tests/test_siegel_rank_graph.cpp scripts/report_siegel_rank_v027.py results/v0.27.0-siegel-rank/raw.csv > results/v0.27.0-siegel-rank/sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: siegel-rank-v027-evidence
+          path: |
+            results/v0.27.0-siegel-rank/
+            figures/v0.27.0-siegel-rank-certification.svg
+      - name: Preserve actual observations
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v0.27.0-siegel-rank figures/v0.27.0-siegel-rank-certification.svg
+          git diff --cached --quiet || { git commit -m 'data: preserve all 540 Siegel rank graph candidates'; git push origin HEAD:main; }
