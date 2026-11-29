@@ -156,3 +156,8 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   target_compile_options(hf_test_siegel_rank_graph PRIVATE -O2 -Wall -Wextra -Wpedantic)
 endif()
 add_test(NAME siegel_rank_remapping_and_graph_witnesses COMMAND hf_test_siegel_rank_graph)
+
+# Finite field-rank diagnostic, not full Siegel
+add_executable(hf_test_siegel_field_rank tests/test_siegel_field_rank.cpp)
+target_link_libraries(hf_test_siegel_field_rank PRIVATE hashfrontier)
+add_test(NAME siegel_finite_field_rank_oracle COMMAND hf_test_siegel_field_rank)

@@ -1,0 +1,50 @@
+name: Siegel finite field-rank diagnostic cloud
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'include/hashfrontier/siegel_field_rank.hpp'
+      - 'tests/test_siegel_field_rank.cpp'
+      - 'src/bench_siegel_field_rank.cpp'
+      - 'scripts/report_siegel_field_v028.py'
+      - '.github/workflows/siegel-field-v028-cloud.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  field-rank:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify finite field and graph certificates
+        run: |
+          set -euo pipefail
+          mkdir -p results/v0.28.0-siegel-field figures
+          c++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Iinclude tests/test_siegel_field_rank.cpp -o /tmp/field-test
+          /tmp/field-test | tee results/v0.28.0-siegel-field/tests.log
+      - name: Sanitizers
+        run: |
+          c++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude tests/test_siegel_field_rank.cpp -o /tmp/field-san
+          /tmp/field-san
+      - name: Actual benchmark and audit
+        run: |
+          set -euo pipefail
+          c++ -std=c++20 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude src/bench_siegel_field_rank.cpp -o /tmp/field-bench
+          /tmp/field-bench > results/v0.28.0-siegel-field/raw.csv
+          python3 scripts/report_siegel_field_v028.py results/v0.28.0-siegel-field/raw.csv results/v0.28.0-siegel-field
+          cp results/v0.28.0-siegel-field/certification.svg figures/v0.28.0-siegel-field-certification.svg
+          { date -u; uname -a; c++ --version; lscpu; } > results/v0.28.0-siegel-field/environment.txt
+          sha256sum include/hashfrontier/siegel_field_rank.hpp tests/test_siegel_field_rank.cpp src/bench_siegel_field_rank.cpp results/v0.28.0-siegel-field/raw.csv > results/v0.28.0-siegel-field/sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: siegel-field-v028-evidence
+          path: results/v0.28.0-siegel-field/
+      - name: Archive measured evidence
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v0.28.0-siegel-field figures/v0.28.0-siegel-field-certification.svg
+          git diff --cached --quiet || { git commit -m 'data: archive finite GF257 rank diagnostic cloud measurements'; git push origin HEAD:main; }
