@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.28.0 | Siegel 有限域随机源诊断
+
+新增 GF(257) 三次多项式与无偏秩拒绝采样，**540/540 条真实云端观测，75,568 项检查通过，ASan/UBSan 通过**。右侧规模 n/2 时两种方法均 0/90 认证成功；n−1 时 MT 64/90、field4 62/90；2n 时均 89/90。有限域版本未解决压缩图认证失败，不宣称完整 Siegel、DMPP06 或 Partner Hashing 复现。随机系数使用可复现 PRNG，显式邻接仍保留，不计算 HF-Score。
+
+[实验报告](docs/SIEGEL-2004-FIELD-RANK-v0.28.0.md) · [原始数据](results/v0.28.0-siegel-field/raw.csv) · [云端运行](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46216204992)
+
+![Actual finite-field graph certificates](figures/v0.28.0-siegel-field-certification.svg)
+
 ## v0.27.0 | Siegel 2004 Theorem 4 后的邻接秩映射有限复现
 
 实现原文逐次排除已选位置的 distinct-neighbor rank remapping。540/540 组真实 GitHub Actions 云端观测覆盖 n=16/24/32、r=n/2、n−1、2n、degree=3/4/5，每配置20个种子。所有候选图均保留；k=4 认证通过294个、拒绝246个，访问6,603,616个键子集。r=n/2、n−1、2n 三组分别通过0/180、117/180、177/180。C++ 全部秩映射、见证检查及 ASan/UBSan 通过。
