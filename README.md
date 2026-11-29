@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.29.0 | Siegel 局部扩张、可剥离性与 GF(2) 独立性的全量结构审计
+
+按原文 Definition 5、Lemma 3–4 分别验证三个不同的性质。**540/540 组云端候选图，10,244,520 个子集全量检查**，ASan/UBSan 通过。n/2 压缩图：局部扩张 0/180、可剥离 0/180、GF(2) 独立 4/180；3n/4：0/57/82；n−1：11/117/142。原文充分条件不能与必要条件混淆。174 个可剥离压缩基础图接入平方乘积，完成全部二元邻接对检查（不声称乘积的四阶穷举认证）。有限参数与伪随机生成器不构成完整 Siegel、DMPP06 或 Partner Hashing 复现；不计算 HF-Score。
+
+[完整报告](docs/SIEGEL-2004-LOCAL-EXPANSION-v0.29.0.md) · [原始数据](results/v0.29.0-siegel-expander/raw.csv) · [云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46217005303)
+
+![Actual graph certificates](figures/v0.29.0-siegel-expander-certificate.svg)
+
 ## v0.28.0 | Siegel 有限域随机源诊断
 
 新增 GF(257) 三次多项式与无偏秩拒绝采样，**540/540 条真实云端观测，75,568 项检查通过，ASan/UBSan 通过**。右侧规模 n/2 时两种方法均 0/90 认证成功；n−1 时 MT 64/90、field4 62/90；2n 时均 89/90。有限域版本未解决压缩图认证失败，不宣称完整 Siegel、DMPP06 或 Partner Hashing 复现。随机系数使用可复现 PRNG，显式邻接仍保留，不计算 HF-Score。

@@ -1,17 +1,17 @@
-# v0.28.0 — finite GF257 polynomial rank diagnostic
+# v0.29.0 — finite Siegel local-expansion structural audit
 
-## Verified independent cloud results
+## Independently verified cloud results
 
-[Run 46216204992](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46216204992) produced all 540 observations and passed the finite-field and graph tests (75,568 checks; 3,354,957 visited subsets) and ASan/UBSan. Intel Xeon 6975P-C, Ubuntu 24.04, GCC 13.3.0.
+[Cloud run 46217005303](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46217005303) completed all 540 candidates. AMD EPYC 9V74, Ubuntu 24.04, GCC 13.3.0. Regression enumerated 1,536,678 subsets; ASan/UBSan passed. Actual full candidate audit enumerated 10,244,520 subsets with no early exit.
 
-| Right/left ratio | MT certified / 90 | Field4 certified / 90 | MT median build ns | Field4 median build ns |
-|---|---:|---:|---:|---:|
-| 1/2 | 0 | 0 | 4011.0 | 5113.5 |
-| (n-1)/n | 64 | 62 | 4029.5 | 5437.0 |
-| 2 | 89 | 89 | 4035.5 | 5536.0 |
+| Right size | Candidates | Local expansion | Unique neighbor | GF(2) independence | Structurally impossible local expansion |
+|---|---:|---:|---:|---:|---:|
+| n/2 | 180 | 0 | 0 | 4 | 40 |
+| 3n/4 | 180 | 0 | 57 | 82 | 0 |
+| n-1 | 180 | 11 | 117 | 142 | 0 |
 
-Field4 rejected 1,090 field draws before successful rank generation across 270 graphs; all graphs were generated without exhausting the eight retry limit. The half-sized compression problem remains unresolved. No improvement in certification success is established. The seed source remains pseudorandom, and explicit adjacency remains stored. Results are exploratory, not proof of Siegel's asymptotic construction.
+Local expansion implies the unique-neighbor condition; the latter implies GF(2) independence. The reverse implications do not hold. A failed sufficient certificate is not a failed exact independence test. Four half-size graphs passed the GF(2) test, but none passed the original local-expander/peelable tests. 174 compressed peel-certified base graphs were squared and checked for distinct product adjacency for every pair, totaling 58,525,184 row and pair checks. These are **pair checks, not exhaustive order-four certificates of the product**. The finite structural audit does not establish efficient large-scale construction, exact independent PRNG outputs, or asymptotic guarantees. No new hashing algorithm is proposed.
 
-[Raw](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.28.0-siegel-field/raw.csv) · [Summary](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.28.0-siegel-field/summary.csv) · [Audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.28.0-siegel-field/audit.json) · [Environment](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.28.0-siegel-field/environment.txt)
+[Raw](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.29.0-siegel-expander/raw.csv) · [Summary](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.29.0-siegel-expander/summary.csv) · [Audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.29.0-siegel-expander/audit.json) · [Environment](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.29.0-siegel-expander/environment.txt)
 
-![Finite graph certificates](https://github.com/ZJY-HSBL/HashFrontier/blob/main/figures/v0.28.0-siegel-field-certification.svg)
+![Finite graph certificate hierarchy](https://github.com/ZJY-HSBL/HashFrontier/blob/main/figures/v0.29.0-siegel-expander-certificate.svg)
