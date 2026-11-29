@@ -1,5 +1,17 @@
 # HashFrontier
 
+## v0.27.0 | Siegel 2004 Theorem 4 后的邻接秩映射有限复现
+
+实现原文逐次排除已选位置的 distinct-neighbor rank remapping。540/540 组真实 GitHub Actions 云端观测覆盖 n=16/24/32、r=n/2、n−1、2n、degree=3/4/5，每配置20个种子。所有候选图均保留；k=4 认证通过294个、拒绝246个，访问6,603,616个键子集。r=n/2、n−1、2n 三组分别通过0/180、117/180、177/180。C++ 全部秩映射、见证检查及 ASan/UBSan 通过。
+
+**限制：** 有限随机图采用 mt19937_64 可复现采样，非原文高独立性哈希源；拒绝候选并非认证成功，认证失败不等价于证明非 k-wise 独立；本轮不是完整 Theorem 4、DMPP06 或 Partner Hashing，不计算 HF-Score。
+
+[云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46215866954) · [原始记录](results/v0.27.0-siegel-rank/raw.csv) · [审计](results/v0.27.0-siegel-rank/audit.json) · [复现说明](docs/SIEGEL-2004-RANK-REMAP-v0.27.0.md)
+
+![Actual candidate graph certification results](figures/v0.27.0-siegel-rank-certification.svg)
+
+---
+
 ## v0.26.0 | Siegel 2004 Lemma 6 乘积图有限忠实机制
 
 本轮复现 [Siegel 2004 Lemma 6](https://doi.org/10.1137/S0097539701386216) 中的有限 **Tensor／Cartesian product 邻接构造**。由已通过 k-peelable 检查的小图生成二次／三次幂乘积图，新增 **按需求邻接** 和 **显式完全展开** 两种严格配对实现。GitHub Actions [100/100 条真实数据、50/50 配对](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/40850221365) 审计通过，检索结果的 checksum 逐对一致；C++ 本地测试还穷举核查了 **4,893,162 个键子集**，ASan/UBSan 通过。

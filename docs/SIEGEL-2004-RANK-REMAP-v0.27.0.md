@@ -14,3 +14,19 @@ python3 -m unittest discover -s tests -p test_siegel_rank_report.py -v
 ```
 
 This is a finite component, not full Siegel Theorem 4, DMPP06, or Partner Hashing. No HF-Score.
+
+## Independent cloud observations
+
+[GitHub Actions run 46215866954](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46215866954), Intel Xeon Platinum 8573C, Ubuntu 24.04, GCC 13.3.0. All 540 observations are archived; 294 pass and 246 fail the sufficient unique-neighbor certificate. Rejection does not prove failure of k-wise independence. The aggregate candidate counts agree exactly with the local run. Median evaluation timings for n=32, degree=3/4/5 and r=31 are 1.670 / 2.668 / 2.887 ns per evaluation; these include uncertified candidates and must not be interpreted as certified high-independence hash performance.
+
+| Right-side size | Candidates | Certified | Rejected |
+|---|---:|---:|---:|
+| n/2 | 180 | 0 | 180 |
+| n−1 | 180 | 117 | 63 |
+| 2n | 180 | 177 | 3 |
+
+The parameter sweep includes all candidate outcomes, but was expanded after observing the original half-size negative result. These finite counts are exploratory and not a proof of the asymptotic probability bound.
+
+[Raw CSV](../results/v0.27.0-siegel-rank/raw.csv) · [Summary](../results/v0.27.0-siegel-rank/summary.csv) · [Audit](../results/v0.27.0-siegel-rank/audit.json).
+
+![Finite candidate certificate counts](../figures/v0.27.0-siegel-rank-certification.svg)

@@ -1,7 +1,7 @@
-# HashFrontier v0.26.0 — Siegel 2004 Lemma 6 finite tensor graph mechanism
+# v0.27.0 — finite Siegel rank remapping
 
-- Implements Siegel Lemma 6 finite product adjacency from an already k-certified base graph without storing expanded-product edges permanently. Explicit expansion comparator shares exactly the same per-product-right-side random table.
-- 4,893,162 full finite unique-neighbor subset checks and exact small 2-bit joint-law tests; ASan/UBSan and 7/7 strict CSV-audit regression tests pass.
-- [Independent cloud experiment](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/40850221365): 100/100 paired rows (50 cases, 10 groups, five seeds), all checksums equal, Ubuntu 24.04, AMD EPYC 7763, GCC 13.3.
-- Representative u=6,d=3,p=3: stored **edge payload only** 36 vs 11,664 bytes; common right-side random table 13,824 bytes; timed median 60.0498 vs 15.4299 ns/op (factorized vs fully expanded).
-- **Not** the full Siegel high-independence explicit graph generator or its asymptotic constant-time/space bounds. Seeded SplitMix64 samples are not a proof of independence. No DMPP06 or STOC 2025 completed, no HF-Score.
+- Implements the adaptive distinct-neighbor rank mapping after Theorem 4; finite seeded PRNG source, not the theorem's high-independence source.
+- Independent [cloud experiment](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46215866954): 540/540 candidate observations; 294 certified, 246 rejected; 6,603,616 subset visits; complete positive and negative evidence.
+- r=n/2: 0/180, r=n−1: 117/180, r=2n: 177/180.
+- C++ exact rank and witness checks, sanitizers and CSV audits passed on the dedicated experiment run. Raw data, provenance, audit and figure attached.
+- Not full Theorem 4, DMPP06, or Partner Hashing. No HF-Score.
