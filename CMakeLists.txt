@@ -161,3 +161,7 @@ add_test(NAME siegel_rank_remapping_and_graph_witnesses COMMAND hf_test_siegel_r
 add_executable(hf_test_siegel_field_rank tests/test_siegel_field_rank.cpp)
 target_link_libraries(hf_test_siegel_field_rank PRIVATE hashfrontier)
 add_test(NAME siegel_finite_field_rank_oracle COMMAND hf_test_siegel_field_rank)
+
+add_executable(hf_siegel_expander_audit src/siegel_expander_audit.cpp)
+target_link_libraries(hf_siegel_expander_audit PRIVATE hashfrontier)
+add_test(NAME siegel_local_expansion_certificate COMMAND hf_siegel_expander_audit --test)

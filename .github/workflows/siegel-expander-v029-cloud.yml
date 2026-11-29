@@ -1,0 +1,47 @@
+name: Siegel finite local expansion structural audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/siegel_expander_audit.cpp'
+      - 'scripts/report_siegel_expander_v029.py'
+      - '.github/workflows/siegel-expander-v029-cloud.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and test exact predicates
+        run: |
+          set -euo pipefail
+          mkdir -p results/v0.29.0-siegel-expander figures
+          c++ -std=c++20 -O2 -Wall -Wextra -Iinclude src/siegel_expander_audit.cpp -o /tmp/expander
+          /tmp/expander --test | tee results/v0.29.0-siegel-expander/tests.log
+      - name: Sanitizers
+        run: |
+          c++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude src/siegel_expander_audit.cpp -o /tmp/expander-san
+          /tmp/expander-san --test
+      - name: Actual exhaustive structural benchmark
+        run: |
+          set -euo pipefail
+          /tmp/expander > results/v0.29.0-siegel-expander/raw.csv
+          python3 scripts/report_siegel_expander_v029.py results/v0.29.0-siegel-expander/raw.csv results/v0.29.0-siegel-expander
+          cp results/v0.29.0-siegel-expander/certificate.svg figures/v0.29.0-siegel-expander-certificate.svg
+          { date -u; uname -a; c++ --version; lscpu; } > results/v0.29.0-siegel-expander/environment.txt
+          sha256sum src/siegel_expander_audit.cpp include/hashfrontier/siegel_rank_graph.hpp scripts/report_siegel_expander_v029.py results/v0.29.0-siegel-expander/raw.csv > results/v0.29.0-siegel-expander/sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: siegel-expander-v029-evidence
+          path: results/v0.29.0-siegel-expander/
+      - name: Archive measured results
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v0.29.0-siegel-expander figures/v0.29.0-siegel-expander-certificate.svg
+          git diff --cached --quiet || { git commit -m 'data: archive exact local expansion certificate outcomes'; git push origin HEAD:main; }
