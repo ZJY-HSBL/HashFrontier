@@ -1,0 +1,24 @@
+{
+  "raw_rows": 540,
+  "groups": 27,
+  "subsets_visited": 6603616,
+  "certified": 294,
+  "rejected": 246,
+  "by_ratio": {
+    "half": {
+      "candidates": 180,
+      "certified": 0
+    },
+    "near": {
+      "candidates": 180,
+      "certified": 117
+    },
+    "expanded": {
+      "candidates": 180,
+      "certified": 177
+    }
+  },
+  "all_candidates_preserved": true,
+  "full_theorem4": false,
+  "seeded_prng_not_independent_source": true
+}

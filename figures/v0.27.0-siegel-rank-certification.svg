@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350">
+<rect width="720" height="350" fill="white"/>
+<text x="35" y="30" font-size="18" font-family="sans-serif">Finite k=4 graph certification (all candidates)</text>
+<path d="M 70 55 V 280 H 680" stroke="#64748b" fill="none"/>
+<rect x="120" y="280.0" width="100" height="0.0" fill="#3569b3"/>
+<text x="170" y="270.0" font-family="sans-serif" text-anchor="middle">0/180</text>
+<text x="170" y="305" font-family="sans-serif" text-anchor="middle">half</text>
+<rect x="310" y="143.5" width="100" height="136.5" fill="#3569b3"/>
+<text x="360" y="133.5" font-family="sans-serif" text-anchor="middle">117/180</text>
+<text x="360" y="305" font-family="sans-serif" text-anchor="middle">near</text>
+<rect x="500" y="73.5" width="100" height="206.5" fill="#3569b3"/>
+<text x="550" y="63.5" font-family="sans-serif" text-anchor="middle">177/180</text>
+<text x="550" y="305" font-family="sans-serif" text-anchor="middle">expanded</text>
+<text x="360" y="336" font-size="12" font-family="sans-serif" text-anchor="middle">20 seeds per configuration; not an asymptotic probability estimate</text></svg>
