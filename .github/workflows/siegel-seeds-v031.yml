@@ -1,0 +1,47 @@
+name: Siegel auxiliary seeds and parameter feasibility
+on:
+  push:
+    branches: [research/v0.31.0-seeds]
+    paths:
+      - 'src/siegel_seed_audit.cpp'
+      - 'scripts/siegel_theorem4_parameters.py'
+      - 'scripts/report_siegel_seed_v031.py'
+      - '.github/workflows/siegel-seeds-v031.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and collect actual finite tests and calculated parameter screen
+        run: |
+          mkdir -p evidence
+          c++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Iinclude src/siegel_seed_audit.cpp -o /tmp/hf-seed
+          /tmp/hf-seed --test > evidence/tests.log
+          /tmp/hf-seed > evidence/raw.csv
+          python3 scripts/siegel_theorem4_parameters.py evidence/parameters.csv
+          python3 scripts/report_siegel_seed_v031.py evidence
+          c++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude src/siegel_seed_audit.cpp -o /tmp/hf-seed-san
+          /tmp/hf-seed-san --test >> evidence/tests.log
+          { git rev-parse HEAD; uname -a; lscpu; c++ --version; printf 'Run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"; } > evidence/environment.txt
+          (cd evidence && sha256sum raw.csv parameters.csv summary.csv audit.json certificate.svg tests.log environment.txt > sha256.txt)
+          cat evidence/audit.json
+          cat evidence/tests.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siegel-seeds-v031
+          path: evidence/
+      - name: Archive verified evidence
+        if: github.ref == 'refs/heads/research/v0.31.0-seeds'
+        run: |
+          mkdir -p results/v0.31.0-siegel-seeds figures
+          cp evidence/* results/v0.31.0-siegel-seeds/
+          cp evidence/certificate.svg figures/v0.31.0-siegel-seeds-certificate.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/v0.31.0-siegel-seeds figures/v0.31.0-siegel-seeds-certificate.svg
+          git commit -m "evidence: archive verified finite seed and parameter audit"
+          git push origin HEAD:research/v0.31.0-seeds
