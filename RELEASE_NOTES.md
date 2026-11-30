@@ -1,15 +1,16 @@
-# v0.33.0 — STOC25 Section 4 finite backyard routing
+# v0.34.0 — STOC25 Section 4 conditional failure recovery
 
-[Independent cloud run 46386728875](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46386728875) succeeded: 90/90 cases, 90,000 deletion attempts, 71,116 accepted replacement cycles, 59,644 frontyard promotions, 11,472 direct backyard deletions, 18,884 missing-donor rejections, 161,386 state-oracle checks. 630 initial encoded RAM writes succeeded, no observed frontyard rollback rejection; native and ASan/UBSan regression passed. All failures retained.
+[Independent cloud run 46387682778](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46387682778) succeeded: 180/180 cases, 54,000 deletion attempts, 46,680 completed replacement cycles, 101,040 state-oracle checks, native and ASan/UBSan regression. With retry limit 64: 3,922 direct failures triggered recovery, 1,484 recovered, 2,438 exhausted; 178,408 candidates (176,223 underfilled, 701 retry failures, 1,484 committed, zero RAM-staging failures observed). All rejected requests retain the original logical state and active seed.
 
-| Initial donors/bin | Attempts | Promotions | Missing-donor rejections | Accepted replacement cycles |
-|---|---:|---:|---:|---:|
-| 1 | 30,000 | 15,577 | 13,190 | 16,810 |
-| 4 | 30,000 | 22,111 | 3,897 | 26,103 |
-| 8 | 30,000 | 21,956 | 1,797 | 28,203 |
+| Initial donors/bin | Attempts per strategy | No rebuild completed | Limit 64 completed | Recovered with limit 64 | Exhausted with limit 64 |
+|---|---:|---:|---:|---:|---:|
+| 1 | 9,000 | 5,110 | 6,573 | 1,041 | 2,427 |
+| 4 | 9,000 | 8,143 | 8,989 | 405 | 11 |
+| 8 | 9,000 | 8,865 | 9,000 | 38 | 0 |
+| Total | 27,000 | 22,118 | 24,562 | 1,484 | 2,438 |
 
-The finite implementation combines existing Section 3 partner encoding with per-bin indexed overflow lists, direct insertion into the sole backyard hole, and same-bin promotion after frontyard deletion. It retains external retrieval maps and metadata. Missing donors cause unchanged rejection instead of the paper's complete rebuild. Deliberately balanced initialization and mixed bin-preserving/redistributing workloads are diagnostic fixtures, not the paper's asymptotic hash distribution. No full advanced RAM, Theorem 4.1, dynamic resizing, metadata-free or constant-time guarantee, value dictionary, or HF-Score. No performance ranking.
+The candidate loop examined 27,599,096 key incidences and attempted 9,228 logical RAM-word restorations, not distinct keys or measured runtime. The workload is state dependent; after divergent updates these are not paired identical operations. The finite bounded retry, explicit snapshot, external retrieval, staging memory and seeded bin hash do not implement the paper's theoretical guarantees. Current-turn original source retrieval unavailable; implementation follows the previously documented Section 4 rule, not a claim of full paper verification. Advanced RAM and Section 5 resizing remain open. No HF-Score.
 
-[Raw](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.33.0-partner-backyard/raw.csv) · [Audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.33.0-partner-backyard/audit.json)
+[Raw](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.34.0-partner-rebuild/raw.csv) · [Audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.34.0-partner-rebuild/audit.json)
 
-![Finite backyard failure audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/figures/v0.33.0-partner-backyard-failure.svg)
+![Finite rebuild audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/figures/v0.34.0-partner-rebuild.svg)
