@@ -1,0 +1,46 @@
+name: Partner Section 4 finite backyard routing
+on:
+  push:
+    branches: [research/v0.33.0-backyard]
+    paths:
+      - 'include/hashfrontier/partner_backyard_section4.hpp'
+      - 'src/partner_backyard_audit.cpp'
+      - 'scripts/report_partner_backyard_v033.py'
+      - '.github/workflows/partner-backyard-v033.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run actual routing and reference checks
+        run: |
+          mkdir -p evidence
+          c++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Iinclude src/partner_backyard_audit.cpp -o /tmp/hf-backyard
+          /tmp/hf-backyard --test > evidence/tests.log
+          /tmp/hf-backyard > evidence/raw.csv
+          python3 scripts/report_partner_backyard_v033.py evidence
+          c++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude src/partner_backyard_audit.cpp -o /tmp/hf-backyard-san
+          /tmp/hf-backyard-san --test >> evidence/tests.log
+          { git rev-parse HEAD; uname -a; lscpu; c++ --version; printf 'Run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"; } > evidence/environment.txt
+          (cd evidence && sha256sum raw.csv summary.csv audit.json certificate.svg tests.log environment.txt > sha256.txt)
+          cat evidence/audit.json
+          cat evidence/tests.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: partner-backyard-v033
+          path: evidence/
+      - name: Archive verified evidence
+        if: github.ref == 'refs/heads/research/v0.33.0-backyard'
+        run: |
+          mkdir -p results/v0.33.0-partner-backyard figures
+          cp evidence/* results/v0.33.0-partner-backyard/
+          cp evidence/certificate.svg figures/v0.33.0-partner-backyard-failure.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/v0.33.0-partner-backyard figures/v0.33.0-partner-backyard-failure.svg
+          git commit -m "evidence: archive verified backyard routing experiments"
+          git push origin HEAD:research/v0.33.0-backyard

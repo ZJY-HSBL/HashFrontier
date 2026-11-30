@@ -178,3 +178,7 @@ add_test(NAME siegel_auxiliary_polynomial_seed_oracle COMMAND hf_siegel_seed_aud
 add_executable(hf_siegel_crt_audit src/siegel_crt_audit.cpp)
 target_link_libraries(hf_siegel_crt_audit PRIVATE hashfrontier)
 add_test(NAME siegel_crt_joint_law_oracle COMMAND hf_siegel_crt_audit --test)
+
+add_executable(hf_partner_backyard_audit src/partner_backyard_audit.cpp)
+target_link_libraries(hf_partner_backyard_audit PRIVATE hashfrontier)
+add_test(NAME partner_section4_backyard_oracle COMMAND hf_partner_backyard_audit --test)
