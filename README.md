@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.30.0 | Siegel 乘积图四阶认证与正向对照
+
+612/612 组真实云端候选图，**17,960,328 个乘积子集完整穷举**、97,280 次抽样剥离序列；C++ 回归与 ASan/UBSan 回归通过。24 组非压缩对照中 16 组四阶可剥离及 GF(2) 独立，7 组通过乘积局部扩张。540 组较大基础图中 174/228 组分别通过可剥离/GF(2) 认证，依据有限传递证明认证乘积，**不声称大型乘积全量穷举或局部扩张认证**。局部扩张不保证按原阈值传递，回归包含反例。尚未实现完整渐近 Siegel、DMPP06 或 Partner Hashing；无 HF-Score。
+
+[报告](docs/SIEGEL-2004-PRODUCT-CERTIFICATE-v0.30.0.md) · [原始数据](results/v0.30.0-siegel-product/raw.csv) · [审计](results/v0.30.0-siegel-product/audit.json) · [真实云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46383665899)
+
+![Verified finite product certificates](figures/v0.30.0-siegel-product-certificate.svg)
+
 ## v0.29.0 | Siegel 局部扩张、可剥离性与 GF(2) 独立性的全量结构审计
 
 按原文 Definition 5、Lemma 3–4 分别验证三个不同的性质。**540/540 组云端候选图，10,244,520 个子集全量检查**，ASan/UBSan 通过。n/2 压缩图：局部扩张 0/180、可剥离 0/180、GF(2) 独立 4/180；3n/4：0/57/82；n−1：11/117/142。原文充分条件不能与必要条件混淆。174 个可剥离压缩基础图接入平方乘积，完成全部二元邻接对检查（不声称乘积的四阶穷举认证）。有限参数与伪随机生成器不构成完整 Siegel、DMPP06 或 Partner Hashing 复现；不计算 HF-Score。

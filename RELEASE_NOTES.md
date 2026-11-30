@@ -1,17 +1,17 @@
-# v0.29.0 — finite Siegel local-expansion structural audit
+# v0.30.0 — Siegel finite order-four product certification
 
-## Independently verified cloud results
+[Independent cloud run 46383665899](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46383665899) succeeded on Intel Xeon 6975P-C / Ubuntu 24.04. 612/612 candidates passed the complete evidence audit; all candidate failures are retained. The C++ structural regression passed natively and with ASan/UBSan (sanitizers run the regression, not the entire matrix).
 
-[Cloud run 46217005303](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46217005303) completed all 540 candidates. AMD EPYC 9V74, Ubuntu 24.04, GCC 13.3.0. Regression enumerated 1,536,678 subsets; ASan/UBSan passed. Actual full candidate audit enumerated 10,244,520 subsets with no early exit.
-
-| Right size | Candidates | Local expansion | Unique neighbor | GF(2) independence | Structurally impossible local expansion |
+| Group | Candidates | Base four-wise peelable | Base four-wise GF(2) independent | Product exact subsets | Product expansion pass |
 |---|---:|---:|---:|---:|---:|
-| n/2 | 180 | 0 | 0 | 4 | 40 |
-| 3n/4 | 180 | 0 | 57 | 82 | 0 |
-| n-1 | 180 | 11 | 117 | 142 | 0 |
+| Noncompressed controls | 24 | 16 | 16 | 5,986,776 | 7 |
+| Near/equal-size small graphs | 48 | 0 | 2 | 11,973,552 | 0 |
+| v0.29 large-base matrix | 540 | 174 | 228 | Not enumerated | Not checked |
 
-Local expansion implies the unique-neighbor condition; the latter implies GF(2) independence. The reverse implications do not hold. A failed sufficient certificate is not a failed exact independence test. Four half-size graphs passed the GF(2) test, but none passed the original local-expander/peelable tests. 174 compressed peel-certified base graphs were squared and checked for distinct product adjacency for every pair, totaling 58,525,184 row and pair checks. These are **pair checks, not exhaustive order-four certificates of the product**. The finite structural audit does not establish efficient large-scale construction, exact independent PRNG outputs, or asymptotic guarantees. No new hashing algorithm is proposed.
+Across all groups, 17,960,328 product subsets were enumerated; 97,280 deterministic sampled peeling sequences passed. For the 540 large cases, 10,244,520 base subsets were audited, and order-four product peelability/GF(2) certificates follow from the proved finite transfer, not from product enumeration. Failed base witnesses embed into the product. Exact small cases agree with both transfer directions. Product local expansion at the original threshold does not necessarily transfer; a deterministic rectangle counterexample and a positive overlapping-row control are in the regression.
 
-[Raw](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.29.0-siegel-expander/raw.csv) · [Summary](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.29.0-siegel-expander/summary.csv) · [Audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.29.0-siegel-expander/audit.json) · [Environment](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.29.0-siegel-expander/environment.txt)
+Source: Siegel manuscript Definition 6, Lemma 5, §2.2, pp. 26–27. The theorem's asymptotic parameters, high-independence seed source, compact graph construction and DMPP06 / Partner Hashing are NOT completed. No new hash algorithm, performance claims or HF-Score.
 
-![Finite graph certificate hierarchy](https://github.com/ZJY-HSBL/HashFrontier/blob/main/figures/v0.29.0-siegel-expander-certificate.svg)
+[Report](https://github.com/ZJY-HSBL/HashFrontier/blob/main/docs/SIEGEL-2004-PRODUCT-CERTIFICATE-v0.30.0.md) · [Raw](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.30.0-siegel-product/raw.csv) · [Audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.30.0-siegel-product/audit.json)
+
+![Verified finite product certificates](https://github.com/ZJY-HSBL/HashFrontier/blob/main/figures/v0.30.0-siegel-product-certificate.svg)

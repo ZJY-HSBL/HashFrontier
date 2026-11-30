@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(HashFrontier VERSION 0.29.0 LANGUAGES CXX)
+project(HashFrontier VERSION 0.30.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -166,7 +166,7 @@ add_executable(hf_siegel_expander_audit src/siegel_expander_audit.cpp)
 target_link_libraries(hf_siegel_expander_audit PRIVATE hashfrontier)
 add_test(NAME siegel_local_expansion_certificate COMMAND hf_siegel_expander_audit --test)
 
-# Finite order-four product certification; version unchanged pending evidence.
+# Finite order-four product certification; verified finite cloud experiment.
 add_executable(hf_siegel_product_audit src/siegel_product_audit.cpp)
 target_link_libraries(hf_siegel_product_audit PRIVATE hashfrontier)
 add_test(NAME siegel_product_projection_witness COMMAND hf_siegel_product_audit --test)
