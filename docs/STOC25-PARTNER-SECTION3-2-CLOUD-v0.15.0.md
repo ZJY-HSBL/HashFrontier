@@ -10,10 +10,10 @@ Pinned paper: Bender, Kuszmaul, Zhou, [arXiv:2503.13628](https://arxiv.org/abs/2
 
 | Bins | Hit | Miss | RAM write | Delete including O(n) rollback snapshot | Insert |
 |---:|---:|---:|---:|---:|---:|
-| 8 | 9.02 | 10.40 | 51.43 | 5647.12 | 40.26 |
-| 16 | 9.06 | 10.70 | 50.83 | 11651.70 | 42.93 |
-| 32 | 9.26 | 10.80 | 46.74 | 22774.50 | 45.69 |
-| 64 | 9.77 | 10.92 | 37.68 | 43215.80 | 48.35 |
+| 8 | 10.30 | 11.94 | 53.51 | 5177.80 | 48.31 |
+| 16 | 10.31 | 12.36 | 54.40 | 10017.40 | 47.84 |
+| 32 | 10.39 | 12.55 | 46.52 | 17760.70 | 53.20 |
+| 64 | 10.63 | 12.56 | 37.95 | 34771.40 | 55.77 |
 
 ![Actual hit timings](../figures/hit_ns_op.svg)
 ![Actual RAM write timings](../figures/ram_write_ns_attempt.svg)
