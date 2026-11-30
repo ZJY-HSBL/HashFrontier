@@ -6,4 +6,14 @@ For a fixed four-peelable product graph of degree D, any four keys read at most 
 
 The parameter screen uses k=1, n=2^b, epsilon=1/den, c=den, I=n^epsilon, O=ceil(I^(1/c)). k=1 avoids the manuscript's inconsistent general c versus kc product notation. The first Theorem 4 inequality is epsilon/2 >= 2/d + r/(d epsilon) + (1+ln d+ln kappa)/(epsilon ln n); the second is n^(epsilon^2/2)>1/epsilon. We use conservative positive floating margins and also check cardinalities. The modeled product reads are d^c, table words O^c, bit-packed base adjacency I*d*ceil(log2 O) bits, 64-bit table payload 8*O^c bytes. Seed orders are kappa*d^(c-1) and kappa*d^c, before finite-domain saturation. The 256 GiB and one million reads cutoffs are diagnostic budgets chosen for this experiment, not author requirements. This is a calculation, not an actual allocation or latency measurement. No complete Theorem 4 construction, graph seed generator, DMPP06, Partner Hashing or HF-Score claimed.
 
-Status: candidate pending independent cloud execution.
+Status: independent cloud execution and archival succeeded.
+
+## Verified results
+
+[Independent cloud run 46384643329](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46384643329) passed, including C++ native and ASan/UBSan regression, strict matrix audit and archival. 152 finite graph fixtures (15 certified bases), 16,256 equivalent product-key evaluations, 21,920 exact-or-sampled output rank checks, 1,120 exhaustive GF(4) histogram bins, and all 255 GF(256) nonzero inverses checked. The three evaluation paths agree. Uniform independent polynomial coefficients are the mathematical premise; MT coefficients in the executable are reproducible fixtures, not a proof of entropy. The graph source is NOT upgraded to Theorem 4.
+
+The separately calculated k=1 parameter grid has 1,008 rows: 70 meet the screened sufficient inequalities and shape constraints, 11 of those meet the one-million table-read budget, none meet the 256 GiB modeled payload budget. The smallest admissible log2(n) in this grid is 384. The minimum-payload admissible row has epsilon=1/3, d=64, kappa=4, r=1, c=3, 262,144 table reads, 3.40e38 base vertices and approximately 1.20e41 total modeled bytes. This is neither a measured allocation nor an impossibility proof beyond the grid. No full Siegel, DMPP06, Partner Hashing, or HF-Score.
+
+[Raw finite tests](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.31.0-siegel-seeds/raw.csv) · [Calculated parameters](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.31.0-siegel-seeds/parameters.csv) · [Audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.31.0-siegel-seeds/audit.json)
+
+![Parameter screen](https://github.com/ZJY-HSBL/HashFrontier/blob/main/figures/v0.31.0-siegel-seeds-certificate.svg)

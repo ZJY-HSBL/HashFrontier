@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.31.0 | Siegel 辅助随机表与 Theorem 4 参数可行性
+
+152 组真实云端有限图测试，15 组基础图通过认证，16,256 个键的三种计算路径一致，21,920 项精确或抽样输出秩验证通过。GF(4) 全系数联合分布 1,120 个直方图格验证通过，GF(256) 全部非零元素逆元通过；ASan/UBSan 回归通过。**独立均匀系数是数学前提，实验使用可复现伪随机系数；未实现原文高独立性图生成器。** 另计算 1,008 组 k=1 理论参数，70 组通过充分条件筛选，0 组满足 256 GiB 载荷预算。参数模型不是实测内存，不证明其他参数不可行，不计算 HF-Score。
+
+[报告](docs/SIEGEL-2004-SEED-PARAMETERS-v0.31.0.md) · [原始测试](results/v0.31.0-siegel-seeds/raw.csv) · [参数矩阵](results/v0.31.0-siegel-seeds/parameters.csv) · [云端运行](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46384643329)
+
+![Calculated parameter screen](figures/v0.31.0-siegel-seeds-certificate.svg)
+
 ## v0.30.0 | Siegel 乘积图四阶认证与正向对照
 
 612/612 组真实云端候选图，**17,960,328 个乘积子集完整穷举**、97,280 次抽样剥离序列；C++ 回归与 ASan/UBSan 回归通过。24 组非压缩对照中 16 组四阶可剥离及 GF(2) 独立，7 组通过乘积局部扩张。540 组较大基础图中 174/228 组分别通过可剥离/GF(2) 认证，依据有限传递证明认证乘积，**不声称大型乘积全量穷举或局部扩张认证**。局部扩张不保证按原阈值传递，回归包含反例。尚未实现完整渐近 Siegel、DMPP06 或 Partner Hashing；无 HF-Score。
