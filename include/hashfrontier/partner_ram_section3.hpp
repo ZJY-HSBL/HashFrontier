@@ -135,6 +135,33 @@ public:
         return true;
     }
 
+    // Section 4 Algorithm 10, budgeted sampling with exact pair rollback.
+    // No fallback scan; the shared budget counts actual attempted samples.
+    bool write_budgeted(std::size_t word,std::optional<std::size_t> value,std::size_t& budget){
+        if(word>=num_words()||(value&&*value>=half_))throw std::out_of_range("budgeted RAM");
+        ++stats_.writes;
+        auto old=read(word);
+        if(old==value)return true;
+        auto idx=index_slot(word),prior=original_slot(physical_[idx]);
+        if(old)uncouple(word);
+        if(value){
+            auto bin=partner_bin((*value)^static_cast<std::size_t>(masks_[word]));
+            bool success=false;
+            while(budget){
+                --budget;++stats_.sampled_slots;
+                auto pos=bin*B_+rand64()%B_;
+                if(is_self_loop(pos)){std::swap(physical_[idx],physical_[pos]);++stats_.swaps;success=true;break;}
+            }
+            if(!success){
+                if(old){std::swap(physical_[idx],physical_[prior]);++stats_.swaps;}
+                ++stats_.failed_writes;return false;
+            }
+        }
+        if(!old&&value)++populated_words_;
+        if(old&&!value)--populated_words_;
+        ++stats_.changed_words;return true;
+    }
+
     // STOC 2025 Algorithm 5: finite *restricted* batch staging. All reads
     // and candidate selection use the unchanged pre-update physical array.
     // Overlapping movements abort unchanged; no DMPP06 retrieval claims.

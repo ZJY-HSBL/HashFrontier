@@ -186,3 +186,7 @@ add_test(NAME partner_section4_backyard_oracle COMMAND hf_partner_backyard_audit
 add_executable(hf_partner_rebuild_audit src/partner_rebuild_audit.cpp)
 target_link_libraries(hf_partner_rebuild_audit PRIVATE hashfrontier)
 add_test(NAME partner_section4_rebuild_oracle COMMAND hf_partner_rebuild_audit --test)
+
+add_executable(hf_partner_advanced_ram_audit src/partner_advanced_ram_audit.cpp)
+target_link_libraries(hf_partner_advanced_ram_audit PRIVATE hashfrontier)
+add_test(NAME partner_section4_advanced_ram_oracle COMMAND hf_partner_advanced_ram_audit --test)
