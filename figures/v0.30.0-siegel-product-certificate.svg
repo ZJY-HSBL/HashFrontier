@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300">
+<rect width="700" height="300" fill="white"/>
+<text x="20" y="25" font-family="sans-serif" font-size="16">Product certificates: exact versus theorem-based</text>
+<rect x="80" y="108.33333333333333" width="55" height="106.66666666666667" fill="#396994"/>
+<text x="107" y="102.33333333333333" text-anchor="middle" font-size="12">16/24</text>
+<rect x="170" y="108.33333333333333" width="55" height="106.66666666666667" fill="#408d79"/>
+<text x="197" y="102.33333333333333" text-anchor="middle" font-size="12">16/24</text>
+<text x="150" y="240" text-anchor="middle">control</text>
+<rect x="410" y="215.0" width="55" height="0.0" fill="#396994"/>
+<text x="437" y="209.0" text-anchor="middle" font-size="12">0/48</text>
+<rect x="500" y="208.33333333333334" width="55" height="6.666666666666667" fill="#408d79"/>
+<text x="527" y="202.33333333333334" text-anchor="middle" font-size="12">2/48</text>
+<text x="480" y="240" text-anchor="middle">exact</text>
+<rect x="740" y="163.44444444444446" width="55" height="51.55555555555556" fill="#396994"/>
+<text x="767" y="157.44444444444446" text-anchor="middle" font-size="12">174/540</text>
+<rect x="830" y="147.44444444444446" width="55" height="67.55555555555556" fill="#408d79"/>
+<text x="857" y="141.44444444444446" text-anchor="middle" font-size="12">228/540</text>
+<text x="810" y="240" text-anchor="middle">transfer</text>
+<text x="20" y="275" font-size="12">Blue: peelability. Green: GF(2). Transfer group is not exhaustively enumerated.</text></svg>

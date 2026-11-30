@@ -1,0 +1,4 @@
+mode,candidates,base_subsets,peel_certified,gf2_certified,product_subsets,sampled_peels,product_expansion_pass
+control,24,1864,16,16,5986776,8192,7
+exact,48,3728,0,2,11973552,0,0
+transfer,540,10244520,174,228,0,89088,not_checked

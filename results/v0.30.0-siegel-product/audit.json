@@ -1,0 +1,37 @@
+{
+  "valid": true,
+  "rows": 612,
+  "finite_only": true,
+  "summary": [
+    {
+      "mode": "control",
+      "candidates": 24,
+      "base_subsets": 1864,
+      "peel_certified": 16,
+      "gf2_certified": 16,
+      "product_subsets": 5986776,
+      "sampled_peels": 8192,
+      "product_expansion_pass": 7
+    },
+    {
+      "mode": "exact",
+      "candidates": 48,
+      "base_subsets": 3728,
+      "peel_certified": 0,
+      "gf2_certified": 2,
+      "product_subsets": 11973552,
+      "sampled_peels": 0,
+      "product_expansion_pass": 0
+    },
+    {
+      "mode": "transfer",
+      "candidates": 540,
+      "base_subsets": 10244520,
+      "peel_certified": 174,
+      "gf2_certified": 228,
+      "product_subsets": 0,
+      "sampled_peels": 89088,
+      "product_expansion_pass": "not_checked"
+    }
+  ]
+}
