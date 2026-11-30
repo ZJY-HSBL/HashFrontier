@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="290">
+<rect width="700" height="290" fill="white"/>
+<text x="20" y="25" font-size="17">Theorem 4 finite parameter screen (k=1)</text>
+<text x="20" y="65" font-size="12">screened: 1008</text>
+<rect x="180" y="50" width="480.0" height="22" fill="#396994"/>
+<text x="20" y="130" font-size="12">sufficient: 70</text>
+<rect x="180" y="115" width="33.333333333333336" height="22" fill="#396994"/>
+<text x="20" y="195" font-size="12">within both budgets: 0</text>
+<rect x="180" y="180" width="0.0" height="22" fill="#396994"/>
+<text x="20" y="275" font-size="12">Calculated parameter model; not measured memory or latency.</text></svg>

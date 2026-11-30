@@ -1,0 +1,12 @@
+{
+  "valid": true,
+  "finite_only": true,
+  "rows": 152,
+  "certified_bases": 15,
+  "exact_or_sampled_rank_checks": 21920,
+  "equivalent_keys": 16256,
+  "parameter_rows": 1008,
+  "sufficient_parameter_rows": 70,
+  "sufficient_within_both_diagnostic_budgets": 0,
+  "minimum_admissible_log2_n": 384
+}

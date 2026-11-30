@@ -1,0 +1,2 @@
+valid,finite_only,rows,certified_bases,exact_or_sampled_rank_checks,equivalent_keys,parameter_rows,sufficient_parameter_rows,sufficient_within_both_diagnostic_budgets,minimum_admissible_log2_n
+True,True,152,15,21920,16256,1008,70,0,384
