@@ -1,0 +1,4 @@
+donors,rows,attempts,front_attempts,back_attempts,front_deletes,back_deletes,missing_donor,front_rejected,replacements,oracle_checks,ram_writes,ram_fail
+1,30,30000,28767,1233,15577,1233,13190,0,16810,46900,210,0
+4,30,30000,26008,3992,22111,3992,3897,0,26103,56193,210,0
+8,30,30000,23753,6247,21956,6247,1797,0,28203,58293,210,0

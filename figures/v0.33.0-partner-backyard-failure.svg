@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300">
+<rect width="680" height="300" fill="white"/>
+<text x="20" y="25" font-size="16">Finite backyard routing: failed deletion attempts</text>
+<text x="20" y="70">donors/bin=1: 13190/30000</text>
+<rect x="235" y="54" width="180.26333333333332" height="22" fill="#396994"/>
+<text x="20" y="135">donors/bin=4: 3897/30000</text>
+<rect x="235" y="119" width="53.259" height="22" fill="#396994"/>
+<text x="20" y="200">donors/bin=8: 1797/30000</text>
+<rect x="235" y="184" width="24.559" height="22" fill="#396994"/>
+<text x="20" y="280" font-size="12">External retrieval oracle; no paper time/space guarantee or timing claims.</text></svg>

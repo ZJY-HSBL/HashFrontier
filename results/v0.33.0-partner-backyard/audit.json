@@ -1,0 +1,52 @@
+{
+  "valid": true,
+  "finite_only": true,
+  "rows": 90,
+  "summary": [
+    {
+      "donors": 1,
+      "rows": 30,
+      "attempts": 30000,
+      "front_attempts": 28767,
+      "back_attempts": 1233,
+      "front_deletes": 15577,
+      "back_deletes": 1233,
+      "missing_donor": 13190,
+      "front_rejected": 0,
+      "replacements": 16810,
+      "oracle_checks": 46900,
+      "ram_writes": 210,
+      "ram_fail": 0
+    },
+    {
+      "donors": 4,
+      "rows": 30,
+      "attempts": 30000,
+      "front_attempts": 26008,
+      "back_attempts": 3992,
+      "front_deletes": 22111,
+      "back_deletes": 3992,
+      "missing_donor": 3897,
+      "front_rejected": 0,
+      "replacements": 26103,
+      "oracle_checks": 56193,
+      "ram_writes": 210,
+      "ram_fail": 0
+    },
+    {
+      "donors": 8,
+      "rows": 30,
+      "attempts": 30000,
+      "front_attempts": 23753,
+      "back_attempts": 6247,
+      "front_deletes": 21956,
+      "back_deletes": 6247,
+      "missing_donor": 1797,
+      "front_rejected": 0,
+      "replacements": 28203,
+      "oracle_checks": 58293,
+      "ram_writes": 210,
+      "ram_fail": 0
+    }
+  ]
+}
