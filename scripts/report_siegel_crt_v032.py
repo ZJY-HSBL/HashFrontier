@@ -20,7 +20,7 @@ for (m,ratio),rs in sorted(groups.items()):
     summary.append(dict(mode=m,ratio=ratio,candidates=len(rs),exp_pass=sum(not a['exp_bad'] for a in rs),peel_pass=sum(not a['peel_bad'] for a in rs),gf2_pass=sum(not a['xor_bad'] for a in rs),subsets=sum(a['subsets'] for a in rs),min_seed_bits=min(a['packed_coefficient_bits'] for a in rs),max_seed_bits=max(a['packed_coefficient_bits'] for a in rs)))
 with (p/'summary.csv').open('w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=list(summary[0]));w.writeheader();w.writerows(summary)
-(p/'audit.json').write_text(json.dumps(dict(valid=True,finite_only=True,rows=len(rows),subsets=sum(a['subsets'] for a in rows),summary=summary),indent=2)+'\n')
+(p/'audit.json').write_text(json.dumps(dict(valid=True,finite_only=True,rows=len(rows),subsets=sum(a['subsets'] for a in summary),summary=summary),indent=2)+'\n')
 svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320">','<rect width="1000" height="320" fill="white"/>','<text x="20" y="25" font-size="16">Exact finite graph certificates, 180 candidates per group</text>']
 for i,a in enumerate(summary):
     x=25+160*i

@@ -36,7 +36,8 @@ static const Field& field(unsigned p,unsigned e){static std::map<std::pair<unsig
 struct Factor{unsigned modulus;const Field* f;V coefficients;};
 static std::vector<Factor> factors(unsigned m,unsigned n,unsigned t,std::mt19937_64& rng){
  std::vector<Factor> a;for(unsigned p=2;p<=m;++p)if(m%p==0){unsigned v=1,e=0;while(m%p==0){m/=p;v*=p;++e;}
-  while(power(p,e)<n)++e;const auto& f=field(p,e);V c(t);std::uniform_int_distribution<unsigned> draw(0,f.q-1);for(auto& x:c)x=draw(rng);a.push_back({v,&f,c});
+  while(power(p,e)<n){++e;}
+  const auto& f=field(p,e);V c(t);std::uniform_int_distribution<unsigned> draw(0,f.q-1);for(auto& x:c)x=draw(rng);a.push_back({v,&f,c});
  }return a;
 }
 static unsigned crt(const std::vector<Factor>& a,unsigned x,unsigned m){
