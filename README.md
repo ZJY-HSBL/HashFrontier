@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.35.0 | Partner Hashing Algorithm 10/11 有限高级 RAM
+
+基于用户提供的论文 arXiv:2503.13628v1 原文第14–16页（PDF第15–17页），实现两组真实配对编码 RAM、稀疏更新优先、重复更新合并、共享采样预算和精确配对回滚。72组真实云端实验，36,000次写入尝试、36,072次状态检查；100次采样预算组9,000次写入全部接受且无残留积压。ASan/UBSan 回归通过。**队列及检索仍为外部结构，尚未与动态前区后备区统一；不宣称完整 Theorem 4.1 或高概率常数时间，不计算 HF-Score。**
+
+[报告](docs/STOC25-PARTNER-ADVANCED-RAM-v0.35.0.md) · [原始数据](results/v0.35.0-partner-advanced/raw.csv) · [云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46389376260)
+
+![Advanced RAM audit](figures/v0.35.0-partner-advanced.svg)
+
 ## v0.34.0 | Partner Hashing 第4节有限失败重建
 
 180组真实云端实验、54,000次删除尝试、46,680次成功替换、101,040次状态检查，ASan/UBSan 回归通过。64次候选重建上限下，3,922次直接删除失败中1,484次恢复、2,438次耗尽预算；178,408个候选中176,223个前区桶不足、701个重试失败，1,484个提交。重建前后键集合与逻辑 RAM 一致性通过校验。**外部元数据、有限种子、快照与暂存内存仍存在；两组操作随状态变化而非严格配对；不宣称完整 Theorem 4.1，不计算 HF-Score。**
