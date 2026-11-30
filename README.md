@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.33.0 | Partner Hashing 第4节前区/后备区有限路由
+
+90组真实云端实验、90,000次删除尝试、71,116次成功替换、59,644次同桶后备元素迁移、161,386次状态参考检查，ASan/UBSan 回归通过。18,884次缺少同桶后备元素的拒绝均保留。初始后备元素/桶为1、4、8时，拒绝数分别为13,190、3,897、1,797。前区接入已有第3节配对编码字典；仍使用外部检索和元数据，缺少后备元素时暂拒绝而非论文全表重建。**不是完整 Theorem 4.1 或第5节扩容，不计算 HF-Score。**
+
+[报告](docs/STOC25-PARTNER-BACKYARD-v0.33.0.md) · [原始数据](results/v0.33.0-partner-backyard/raw.csv) · [云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46386728875)
+
+![Backyard routing audit](figures/v0.33.0-partner-backyard-failure.svg)
+
 ## v0.32.0 | Siegel 素数幂 CRT 邻接秩源与依赖验收
 
 基于有限域多项式、均衡投影、中国剩余定理和逐次排除邻接秩映射。1,080组真实云端有限图，20,489,040项四阶以内子集穷举，551项联合分布和投影直方图检查；原生及 ASan/UBSan 回归通过。两种源阶数的半尺寸图均无可剥离通过样本，提高源阶数未证明改善认证。独立均匀系数是理论前提，实验使用 MT 可复现夹具。**不宣称渐近 Siegel、DMPP06 或 Partner Hashing 完成，不计算 HF-Score。** 已记录依赖验收门槛，停止重复同类压缩图扫掠。
