@@ -1,0 +1,9 @@
+{
+  "expected": 234,
+  "complete": 231,
+  "failed": 3,
+  "trace_count": 9,
+  "formal_l3": false,
+  "paired_trace": true,
+  "static_queries_verified": true
+}
