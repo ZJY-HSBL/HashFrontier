@@ -1,0 +1,4 @@
+budget,rows,encoded_keys,total_keys,accepted,rejected,write_encoded_hits,write_fallback,independent_read_checks,verify_checks,pending
+1,18,876,40320,1618,3782,866,42190,1209600,5418,110
+4,18,876,40320,5400,0,2854,118270,1209600,5418,0
+100,18,876,40320,5400,0,2795,115293,1209600,5418,0

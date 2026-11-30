@@ -1,0 +1,47 @@
+{
+  "valid": true,
+  "finite_only": true,
+  "rows": 54,
+  "read_retrieval_calls": 0,
+  "summary": [
+    {
+      "budget": 1,
+      "rows": 18,
+      "encoded_keys": 876,
+      "total_keys": 40320,
+      "accepted": 1618,
+      "rejected": 3782,
+      "write_encoded_hits": 866,
+      "write_fallback": 42190,
+      "independent_read_checks": 1209600,
+      "verify_checks": 5418,
+      "pending": 110
+    },
+    {
+      "budget": 4,
+      "rows": 18,
+      "encoded_keys": 876,
+      "total_keys": 40320,
+      "accepted": 5400,
+      "rejected": 0,
+      "write_encoded_hits": 2854,
+      "write_fallback": 118270,
+      "independent_read_checks": 1209600,
+      "verify_checks": 5418,
+      "pending": 0
+    },
+    {
+      "budget": 100,
+      "rows": 18,
+      "encoded_keys": 876,
+      "total_keys": 40320,
+      "accepted": 5400,
+      "rejected": 0,
+      "write_encoded_hits": 2795,
+      "write_fallback": 115293,
+      "independent_read_checks": 1209600,
+      "verify_checks": 5418,
+      "pending": 0
+    }
+  ]
+}
