@@ -135,14 +135,39 @@ public:
         return true;
     }
 
+    // A finite engineering undo log for budgeted writes, not a paper theorem.
+    // Only touched physical pairs are logged. Rollback reverses swaps in
+    // exact reverse order; RNG, population and diagnostic counters are reset.
+    struct UndoLog {
+        struct Entry { std::size_t index, prior, next; };
+        std::uint64_t rng;
+        std::size_t population;
+        Stats stats;
+        std::vector<Entry> entries;
+    };
+    UndoLog begin_undo() const {return {rng_,populated_words_,stats_,{}};}
+    void rollback(UndoLog& log) noexcept {
+        for(auto it=log.entries.rbegin();it!=log.entries.rend();++it){
+            if(it->next!=it->index)std::swap(physical_[it->index],physical_[it->next]);
+            if(it->prior!=it->index)std::swap(physical_[it->index],physical_[it->prior]);
+        }
+        rng_=log.rng;populated_words_=log.population;stats_=log.stats;log.entries.clear();
+    }
+    bool same_encoding(const PartnerRAMSection3& other) const {
+        return bins_==other.bins_&&B_==other.B_&&rng_==other.rng_&&
+            physical_==other.physical_&&masks_==other.masks_&&
+            logical_slot_==other.logical_slot_&&populated_words_==other.populated_words_;
+    }
     // Section 4 Algorithm 10, budgeted sampling with exact pair rollback.
     // No fallback scan; the shared budget counts actual attempted samples.
-    bool write_budgeted(std::size_t word,std::optional<std::size_t> value,std::size_t& budget){
+    bool write_budgeted(std::size_t word,std::optional<std::size_t> value,std::size_t& budget,UndoLog* log=nullptr){
         if(word>=num_words()||(value&&*value>=half_))throw std::out_of_range("budgeted RAM");
         ++stats_.writes;
         auto old=read(word);
         if(old==value)return true;
         auto idx=index_slot(word),prior=original_slot(physical_[idx]);
+        // Allocation happens before any mutation.
+        if(log)log->entries.push_back({idx,prior,idx});
         if(old)uncouple(word);
         if(value){
             auto bin=partner_bin((*value)^static_cast<std::size_t>(masks_[word]));
@@ -150,10 +175,15 @@ public:
             while(budget){
                 --budget;++stats_.sampled_slots;
                 auto pos=bin*B_+rand64()%B_;
-                if(is_self_loop(pos)){std::swap(physical_[idx],physical_[pos]);++stats_.swaps;success=true;break;}
+                if(is_self_loop(pos)){
+                    std::swap(physical_[idx],physical_[pos]);++stats_.swaps;
+                    if(log)log->entries.back().next=pos;
+                    success=true;break;
+                }
             }
             if(!success){
                 if(old){std::swap(physical_[idx],physical_[prior]);++stats_.swaps;}
+                if(log)log->entries.pop_back();
                 ++stats_.failed_writes;return false;
             }
         }

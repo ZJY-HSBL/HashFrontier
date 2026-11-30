@@ -1,0 +1,40 @@
+name: Partner paired local rollback
+on:
+  push:
+    branches: [research/v0.38.0-journal]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run paired local rollback audit
+        run: |
+          mkdir -p evidence
+          c++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Iinclude src/partner_journal_audit.cpp -o /tmp/hf-journal
+          /tmp/hf-journal --test > evidence/tests.log
+          /tmp/hf-journal > evidence/raw.csv
+          python3 scripts/report_partner_journal_v038.py evidence
+          c++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude src/partner_journal_audit.cpp -o /tmp/hf-journal-san
+          /tmp/hf-journal-san --test >> evidence/tests.log
+          { git rev-parse HEAD; uname -a; lscpu; c++ --version; printf 'Run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"; } > evidence/environment.txt
+          (cd evidence && sha256sum raw.csv summary.csv audit.json tests.log environment.txt > sha256.txt)
+          cat evidence/audit.json
+          cat evidence/tests.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: partner-journal-v038
+          path: evidence/
+      - name: Archive verified evidence
+        if: github.ref == 'refs/heads/research/v0.38.0-journal'
+        run: |
+          mkdir -p results/v0.38.0-partner-journal
+          cp evidence/* results/v0.38.0-partner-journal/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/v0.38.0-partner-journal
+          git commit -m "evidence: archive paired local rollback audit"
+          git push origin HEAD:research/v0.38.0-journal
