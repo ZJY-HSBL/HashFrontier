@@ -1,0 +1,63 @@
+name: Shared trace long churn v0.40.0
+on:
+  push:
+    branches: [research/v0.40.0-long-trace]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout pinned unmodified ZombieHT and TPHT author implementations
+        run: |
+          set -euo pipefail
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+          git clone --filter=blob:none https://github.com/saltsystemslab/ZombieHT author-zombie
+          git -C author-zombie checkout --detach 5064a381fd3b7a540594fadd6f7595fdcc748a6c
+          git -C author-zombie submodule update --init --recursive
+          git clone --filter=blob:none https://github.com/Xilinion/TPHT author-tpht
+          git -C author-tpht checkout --detach 3c39de26faba11bc1a037a1dfd24e3c633ac8987
+          mkdir -p cross-output traces
+          git -C author-zombie rev-parse HEAD > cross-output/zombie-source-sha.txt
+          git -C author-tpht rev-parse HEAD > cross-output/tpht-source-sha.txt
+          sha256sum author-zombie/src/gqf.c author-zombie/src/hm.c author-tpht/tpht.c author-tpht/tpht.h > cross-output/author-core-sha256.txt
+          { uname -a; g++ --version | head -1; gcc --version | head -1; lscpu | grep -E 'Model name|Architecture|CPU\(s\)' | head -4; } > cross-output/environment.txt
+      - name: Build original ZombieHT variants and original TPHT C library
+        run: |
+          set -euo pipefail
+          cat >> author-zombie/CMakeLists.txt <<'CMAKE'
+          add_library(hf_author_tpht STATIC ${CMAKE_SOURCE_DIR}/../author-tpht/tpht.c)
+          target_include_directories(hf_author_tpht PUBLIC ${CMAKE_SOURCE_DIR}/../author-tpht)
+          set_property(TARGET hf_author_tpht PROPERTY C_STANDARD 11)
+          add_executable(hf_cross_compare ${CMAKE_SOURCE_DIR}/../src/cross_paper.cpp)
+          target_include_directories(hf_cross_compare PRIVATE ${CMAKE_SOURCE_DIR}/include ${CMAKE_SOURCE_DIR}/tests ${CMAKE_SOURCE_DIR}/../include)
+          target_link_libraries(hf_cross_compare PRIVATE hf_author_tpht hm pc gqf hashutil ssl crypto pthread)
+          CMAKE
+          for variant in RHM TRHM GZHM GZHM_ADAPTIVE; do
+            cmake -S author-zombie -B "build-$variant" -DCMAKE_BUILD_TYPE=Release -DVARIANT="$variant"
+            cmake --build "build-$variant" --target hf_cross_compare -j2
+          done
+      - name: Run all eligible variants on identical traces
+        run: |
+          ulimit -c 0
+          python3 scripts/shared_trace_long_v040.py cross-output
+          (cd cross-output && sha256sum traces/*.bin *.csv audit.json environment.txt > sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: long-trace-v040
+          path: cross-output/
+      - name: Archive results on isolated branch
+        if: success() && github.ref == 'refs/heads/research/v0.40.0-long-trace'
+        run: |
+          mkdir -p results/v0.40.0-long-trace
+          cp cross-output/*.csv cross-output/*.json cross-output/*.jsonl cross-output/*.txt results/v0.40.0-long-trace/
+          cp -r cross-output/logs results/v0.40.0-long-trace/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v0.40.0-long-trace
+          git commit -m 'evidence: archive long shared trace outcomes; binary traces in artifact'
+          git push origin HEAD:research/v0.40.0-long-trace
