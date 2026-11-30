@@ -1,0 +1,6 @@
+PASS forced partial failure, repeated-slot reverse rollback, RNG restoration, commit
+16,40,1,1,300,143,157,0,0,110,53,135,709,4,306,0,306,1244,7,53,301
+16,40,1,100,300,300,0,0,0,300,0,371,1044,0,600,0,600,2080,5,0,301
+PASS forced partial failure, repeated-slot reverse rollback, RNG restoration, commit
+16,40,1,1,300,143,157,0,0,110,53,135,709,4,306,0,306,1244,7,53,301
+16,40,1,100,300,300,0,0,0,300,0,371,1044,0,600,0,600,2080,5,0,301

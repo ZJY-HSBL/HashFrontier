@@ -1,0 +1,5 @@
+budget,rows,attempts,accepted,queue_full,stage_failed,pop_failed,drained,dense_stops,dense_samples,queue_samples,pending,copy_full_copies,journal_full_copies,journal_transactions,journal_entries,journal_rollbacks,paired_checks,max_journal_entries
+0,18,5400,2046,3354,0,0,0,0,0,2225,117,2046,0,2046,2147,0,5418,7
+1,18,5400,2963,2437,0,0,2060,1197,2916,15323,102,6220,0,6220,26260,1197,5418,9
+4,18,5400,5400,0,0,0,5399,158,7793,19660,0,10957,0,10957,39297,158,5418,7
+100,18,5400,5400,0,0,0,5400,0,7793,19300,0,10800,0,10800,38442,0,5418,6
