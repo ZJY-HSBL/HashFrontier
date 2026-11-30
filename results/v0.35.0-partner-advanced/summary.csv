@@ -1,0 +1,5 @@
+budget,rows,writes,accepted,queue_rejected,sparse_rejected,overwrites,drained,pending,dense_stops,dense_samples,sparse_samples,oracle_checks,max_pending,max_dense_samples
+0,18,9000,3860,5140,0,3770,0,90,0,0,2790,9018,6,0
+1,18,9000,6730,2270,0,1339,5335,56,2426,5862,6477,9018,6,1
+4,18,9000,9000,0,0,5,8994,1,256,10962,9001,9018,4,4
+100,18,9000,9000,0,0,0,9000,0,0,10976,9000,9018,1,13

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="310">
+<rect width="700" height="310" fill="white"/>
+<text x="20" y="25" font-size="16">Advanced RAM writes by dense sampling budget</text>
+<text x="20" y="65" font-size="12">budget 0: 3860/9000</text>
+<rect x="230" y="50" width="184.42222222222222" height="20" fill="#396994"/>
+<text x="20" y="120" font-size="12">budget 1: 6730/9000</text>
+<rect x="230" y="105" width="321.5444444444444" height="20" fill="#396994"/>
+<text x="20" y="175" font-size="12">budget 4: 9000/9000</text>
+<rect x="230" y="160" width="430.0" height="20" fill="#396994"/>
+<text x="20" y="230" font-size="12">budget 100: 9000/9000</text>
+<rect x="230" y="215" width="430.0" height="20" fill="#396994"/>
+<text x="20" y="295" font-size="12">External FIFO and retrieval; finite fixed-key audit, not implicit RAM.</text></svg>
