@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.32.0 | Siegel 素数幂 CRT 邻接秩源与依赖验收
+
+基于有限域多项式、均衡投影、中国剩余定理和逐次排除邻接秩映射。1,080组真实云端有限图，20,489,040项四阶以内子集穷举，551项联合分布和投影直方图检查；原生及 ASan/UBSan 回归通过。两种源阶数的半尺寸图均无可剥离通过样本，提高源阶数未证明改善认证。独立均匀系数是理论前提，实验使用 MT 可复现夹具。**不宣称渐近 Siegel、DMPP06 或 Partner Hashing 完成，不计算 HF-Score。** 已记录依赖验收门槛，停止重复同类压缩图扫掠。
+
+[报告](docs/SIEGEL-2004-CRT-GRAPH-v0.32.0.md) · [依赖验收表](docs/DEPENDENCY-GATES-v0.32.0.md) · [原始数据](results/v0.32.0-siegel-crt/raw.csv) · [云端运行](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46386009124)
+
+![Finite CRT graph audit](figures/v0.32.0-siegel-crt-certificate.svg)
+
 ## v0.31.0 | Siegel 辅助随机表与 Theorem 4 参数可行性
 
 152 组真实云端有限图测试，15 组基础图通过认证，16,256 个键的三种计算路径一致，21,920 项精确或抽样输出秩验证通过。GF(4) 全系数联合分布 1,120 个直方图格验证通过，GF(256) 全部非零元素逆元通过；ASan/UBSan 回归通过。**独立均匀系数是数学前提，实验使用可复现伪随机系数；未实现原文高独立性图生成器。** 另计算 1,008 组 k=1 理论参数，70 组通过充分条件筛选，0 组满足 256 GiB 载荷预算。参数模型不是实测内存，不证明其他参数不可行，不计算 HF-Score。

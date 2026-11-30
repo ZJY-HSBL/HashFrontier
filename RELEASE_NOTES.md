@@ -1,9 +1,18 @@
-# v0.31.0 — finite auxiliary polynomial seed and Theorem 4 parameter feasibility
+# v0.32.0 — finite prime-power CRT graph rank source and dependency gates
 
-[Independent cloud run 46384643329](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46384643329) passed, including C++ native and ASan/UBSan regression, strict matrix audit and archival. 152 finite graph fixtures (15 certified bases), 16,256 equivalent product-key evaluations, 21,920 exact-or-sampled output rank checks, 1,120 exhaustive GF(4) histogram bins, and all 255 GF(256) nonzero inverses checked. The three evaluation paths agree. Uniform independent polynomial coefficients are the mathematical premise; MT coefficients in the executable are reproducible fixtures, not a proof of entropy. The graph source is NOT upgraded to Theorem 4.
+[Independent cloud run 46386009124](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46386009124) succeeded. 1,080 graph fixtures, 20,489,040 exact base subsets through order four, 551 exact joint-law/projection histogram bins, native and ASan/UBSan regression. The first run [46385922444](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46385922444) failed due to a Python CSV string/integer aggregation error; corrected and rerun, not counted as successful evidence.
 
-The separately calculated k=1 parameter grid has 1,008 rows: 70 meet the screened sufficient inequalities and shape constraints, 11 of those meet the one-million table-read budget, none meet the 256 GiB modeled payload budget. The smallest admissible log2(n) in this grid is 384. The minimum-payload admissible row has epsilon=1/3, d=64, kappa=4, r=1, c=3, 262,144 table reads, 3.40e38 base vertices and approximately 1.20e41 total modeled bytes. This is neither a measured allocation nor an impossibility proof beyond the grid. No full Siegel, DMPP06, Partner Hashing, or HF-Score.
+| Source order | Right size | Candidates | Expansion pass | Peel pass | GF(2) pass |
+|---|---|---:|---:|---:|---:|
+| 4 | n/2 | 180 | 0 | 0 | 10 |
+| 4 | 3n/4 | 180 | 0 | 54 | 85 |
+| 4 | n-1 | 180 | 14 | 133 | 152 |
+| min(n,4d) | n/2 | 180 | 0 | 0 | 8 |
+| min(n,4d) | 3n/4 | 180 | 0 | 53 | 93 |
+| min(n,4d) | n-1 | 180 | 10 | 130 | 147 |
 
-[Raw finite tests](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.31.0-siegel-seeds/raw.csv) · [Calculated parameters](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.31.0-siegel-seeds/parameters.csv) · [Audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.31.0-siegel-seeds/audit.json)
+No half-sized graph passed peelability. The tested higher order did not demonstrate improved certification. Ideal independent field coefficients are required; the experiment uses reproducible MT fixtures. No asymptotic construction or time-space guarantee, and no completed DMPP06 or Partner Hashing. Packed coefficient bits are a payload model, not entropy or RSS. The dependency-gate table records the blockers. No HF-Score. Stop repeating equivalent compressed-graph sweeps.
 
-![Parameter screen](https://github.com/ZJY-HSBL/HashFrontier/blob/main/figures/v0.31.0-siegel-seeds-certificate.svg)
+[Raw](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.32.0-siegel-crt/raw.csv) · [Audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.32.0-siegel-crt/audit.json) · [Gates](https://github.com/ZJY-HSBL/HashFrontier/blob/main/docs/DEPENDENCY-GATES-v0.32.0.md)
+
+![Finite CRT graph audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/figures/v0.32.0-siegel-crt-certificate.svg)
