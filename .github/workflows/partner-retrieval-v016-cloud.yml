@@ -11,7 +11,7 @@ on:
       - 'scripts/report_partner_retrieval_v016.py'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   verify-retrieval:
     runs-on: ubuntu-24.04
@@ -47,11 +47,4 @@ jobs:
             results/v0.16.0-partner-retrieval/
             figures/v0.16.0-partner-retrieval-*.svg
           if-no-files-found: warn
-      - name: Commit real measured CSV and SVG for archiving
-        if: success() && github.ref == 'refs/heads/main'
-        run: |
-          set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add results/v0.16.0-partner-retrieval figures/v0.16.0-partner-retrieval-*.svg
-          git diff --cached --quiet || { git commit -m 'data: archive STOC25 Alg4/5 actual cloud observations'; git push origin HEAD:main; }
+      # Preserve immutable historical evidence; new runs remain downloadable artifacts.

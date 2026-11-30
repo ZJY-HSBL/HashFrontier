@@ -22,6 +22,8 @@
 #include <sys/resource.h>
 #include "hm_wrapper.h"
 #include "hashfrontier/basic_bubble_up.hpp"
+#include "hashfrontier/advanced_bubble_appendix_c.hpp"
+#include "hashfrontier/table.hpp"
 extern "C" {
 #include "tpht.h"
 }
@@ -116,6 +118,33 @@ struct BubbleBasic:Table{
  size_t memory()const override{return t.memory_bytes();}
  size_t physical_capacity()const override{return t.capacity();}
 };
+template<class T>struct Control:Table{
+ T t;
+ Control(const Trace&tr):t(tr.capacity,tr.seed){}
+ bool insert(Key k)override{return t.insert(k);}
+ bool erase(Key k)override{return t.erase(k);}
+ bool has(Key k)override{return t.contains(k);}
+ size_t memory()const override{return t.bytes();}
+ size_t physical_capacity()const override{return t.capacity();}
+};
+struct BubbleC:Table{
+ hf::AdvancedBubbleAppendixC t;
+ BubbleC(const Trace&tr):t(tr.capacity,10,5,.5,tr.seed,tr.load/100.,(tr.load+(100-tr.load)*.6)/100.,4096){}
+ bool insert(Key k)override{return t.insert(k);}
+ bool erase(Key k)override{return t.erase(k);}
+ bool has(Key k)override{return t.contains(k);}
+ size_t memory()const override{return t.memory_bytes();}
+ size_t physical_capacity()const override{return t.capacity();}
+};
+struct BubbleStatic:Table{
+ hf::AdvancedBubbleUp t;
+ BubbleStatic(const Trace&tr,bool b):t(tr.capacity,9,3,.95,tr.seed,4096,b){}
+ bool insert(Key k)override{return t.insert(k);}
+ bool erase(Key)override{throw std::logic_error("insertion-only implementation");}
+ bool has(Key k)override{return t.contains(k);}
+ size_t memory()const override{return t.memory_bytes();}
+ size_t physical_capacity()const override{return t.capacity();}
+};
 struct Standard:Table{
  std::unordered_set<Key> t;
  Standard(const Trace&tr){t.reserve(tr.capacity);}
@@ -133,6 +162,12 @@ static std::unique_ptr<Table> make_table(const std::string&alg,const Trace&t){
  else if(alg=="tpht_flatten")table=std::make_unique<Flatten>(t);
  else if(alg=="tpht_chained")table=std::make_unique<Chained>(t);
  else if(alg=="bubble_up_basic")table=std::make_unique<BubbleBasic>(t);
+ else if(alg=="linear_tombstone")table=std::make_unique<Control<hf::LinearTombstone>>(t);
+ else if(alg=="linear_backshift")table=std::make_unique<Control<hf::LinearBackshift>>(t);
+ else if(alg=="robin_hood")table=std::make_unique<Control<hf::RobinHood>>(t);
+ else if(alg=="bubble_appendix_c")table=std::make_unique<BubbleC>(t);
+ else if(alg=="bubble_advanced")table=std::make_unique<BubbleStatic>(t,false);
+ else if(alg=="bubble_appendix_b")table=std::make_unique<BubbleStatic>(t,true);
  else if(alg=="std_unordered_set")table=std::make_unique<Standard>(t);
  else throw std::runtime_error("unknown algorithm");
  return table;
