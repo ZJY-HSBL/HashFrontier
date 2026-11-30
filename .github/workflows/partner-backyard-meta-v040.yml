@@ -1,0 +1,40 @@
+name: Partner encoded backyard metadata
+on:
+  push:
+    branches: [research/v0.40.0-backyard-meta]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run encoded backyard metadata audit
+        run: |
+          mkdir -p evidence
+          c++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Iinclude src/partner_backyard_metadata_audit.cpp -o /tmp/hf-backyard-meta
+          /tmp/hf-backyard-meta --test > evidence/tests.log
+          /tmp/hf-backyard-meta > evidence/raw.csv
+          python3 scripts/report_partner_backyard_meta_v040.py evidence
+          c++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude src/partner_backyard_metadata_audit.cpp -o /tmp/hf-backyard-meta-san
+          /tmp/hf-backyard-meta-san --test >> evidence/tests.log
+          { git rev-parse HEAD; uname -a; lscpu; c++ --version; printf 'Run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"; } > evidence/environment.txt
+          (cd evidence && sha256sum raw.csv summary.csv audit.json tests.log environment.txt > sha256.txt)
+          cat evidence/audit.json
+          cat evidence/tests.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: partner-backyard-meta-v040
+          path: evidence/
+      - name: Archive verified evidence
+        if: github.ref == 'refs/heads/research/v0.40.0-backyard-meta'
+        run: |
+          mkdir -p results/v0.40.0-partner-backyard-meta
+          cp evidence/* results/v0.40.0-partner-backyard-meta/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/v0.40.0-partner-backyard-meta
+          git commit -m "evidence: archive encoded backyard metadata audit"
+          git push origin HEAD:research/v0.40.0-backyard-meta

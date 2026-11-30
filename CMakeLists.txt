@@ -202,3 +202,7 @@ add_test(NAME partner_section4_journal_oracle COMMAND hf_partner_journal_audit -
 add_executable(hf_partner_figure5_audit src/partner_figure5_audit.cpp)
 target_link_libraries(hf_partner_figure5_audit PRIVATE hashfrontier)
 add_test(NAME partner_section4_figure5_oracle COMMAND hf_partner_figure5_audit --test)
+
+add_executable(hf_partner_backyard_metadata_audit src/partner_backyard_metadata_audit.cpp)
+target_link_libraries(hf_partner_backyard_metadata_audit PRIVATE hashfrontier)
+add_test(NAME partner_section4_backyard_metadata_oracle COMMAND hf_partner_backyard_metadata_audit --test)
