@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.36.0 | Partner Hashing Sparse RAM 内部队列编码
+
+基于原文 Figure 4 / Algorithm 11，将缓冲地址、队首和长度编码到最后 mB/40 个 Sparse RAM 字中，不再使用持久外部 FIFO。72组真实云端实验，21,600次写入尝试、21,672次状态检查；100次采样预算组5,400次写入全部接受，无积压，单次实际最多10次 Dense 采样。ASan/UBSan 回归通过。**仍有外部检索、随机掩码和30,023次全量暂存复制，不能宣称无元数据或常数时间。** 未完成 Figure 5 完整依赖集成或第5节扩缩容，不计算 HF-Score。
+
+[报告](docs/STOC25-PARTNER-ENCODED-QUEUE-v0.36.0.md) · [原始数据](results/v0.36.0-partner-queue/raw.csv) · [云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46390359684)
+
+![Encoded queue audit](figures/v0.36.0-partner-queue.svg)
+
 ## v0.35.0 | Partner Hashing Algorithm 10/11 有限高级 RAM
 
 基于用户提供的论文 arXiv:2503.13628v1 原文第14–16页（PDF第15–17页），实现两组真实配对编码 RAM、稀疏更新优先、重复更新合并、共享采样预算和精确配对回滚。72组真实云端实验，36,000次写入尝试、36,072次状态检查；100次采样预算组9,000次写入全部接受且无残留积压。ASan/UBSan 回归通过。**队列及检索仍为外部结构，尚未与动态前区后备区统一；不宣称完整 Theorem 4.1 或高概率常数时间，不计算 HF-Score。**
