@@ -1,0 +1,74 @@
+{
+  "valid": true,
+  "finite_only": true,
+  "rows": 1080,
+  "subsets": 20489040,
+  "summary": [
+    {
+      "mode": 0,
+      "ratio": "half",
+      "candidates": 180,
+      "exp_pass": 0,
+      "peel_pass": 0,
+      "gf2_pass": 10,
+      "subsets": 3414840,
+      "min_seed_bits": 76,
+      "max_seed_bits": 200
+    },
+    {
+      "mode": 0,
+      "ratio": "near",
+      "candidates": 180,
+      "exp_pass": 14,
+      "peel_pass": 133,
+      "gf2_pass": 152,
+      "subsets": 3414840,
+      "min_seed_bits": 112,
+      "max_seed_bits": 228
+    },
+    {
+      "mode": 0,
+      "ratio": "three_quarters",
+      "candidates": 180,
+      "exp_pass": 0,
+      "peel_pass": 54,
+      "gf2_pass": 85,
+      "subsets": 3414840,
+      "min_seed_bits": 96,
+      "max_seed_bits": 236
+    },
+    {
+      "mode": 1,
+      "ratio": "half",
+      "candidates": 180,
+      "exp_pass": 0,
+      "peel_pass": 0,
+      "gf2_pass": 8,
+      "subsets": 3414840,
+      "min_seed_bits": 228,
+      "max_seed_bits": 1000
+    },
+    {
+      "mode": 1,
+      "ratio": "near",
+      "candidates": 180,
+      "exp_pass": 10,
+      "peel_pass": 130,
+      "gf2_pass": 147,
+      "subsets": 3414840,
+      "min_seed_bits": 336,
+      "max_seed_bits": 1140
+    },
+    {
+      "mode": 1,
+      "ratio": "three_quarters",
+      "candidates": 180,
+      "exp_pass": 0,
+      "peel_pass": 53,
+      "gf2_pass": 93,
+      "subsets": 3414840,
+      "min_seed_bits": 288,
+      "max_seed_bits": 1180
+    }
+  ]
+}

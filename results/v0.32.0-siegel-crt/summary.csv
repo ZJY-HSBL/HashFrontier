@@ -1,0 +1,7 @@
+mode,ratio,candidates,exp_pass,peel_pass,gf2_pass,subsets,min_seed_bits,max_seed_bits
+0,half,180,0,0,10,3414840,76,200
+0,near,180,14,133,152,3414840,112,228
+0,three_quarters,180,0,54,85,3414840,96,236
+1,half,180,0,0,8,3414840,228,1000
+1,near,180,10,130,147,3414840,336,1140
+1,three_quarters,180,0,53,93,3414840,288,1180
