@@ -1,0 +1,45 @@
+name: Siegel finite CRT graph source
+on:
+  push:
+    branches: [research/v0.32.0-crt]
+    paths:
+      - 'src/siegel_crt_audit.cpp'
+      - 'scripts/report_siegel_crt_v032.py'
+      - '.github/workflows/siegel-crt-v032.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute finite joint-law and graph audits
+        run: |
+          mkdir -p evidence
+          c++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Iinclude src/siegel_crt_audit.cpp -o /tmp/hf-crt
+          /tmp/hf-crt --test > evidence/tests.log
+          /tmp/hf-crt > evidence/raw.csv
+          python3 scripts/report_siegel_crt_v032.py evidence
+          c++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude src/siegel_crt_audit.cpp -o /tmp/hf-crt-san
+          /tmp/hf-crt-san --test >> evidence/tests.log
+          { git rev-parse HEAD; uname -a; lscpu; c++ --version; printf 'Run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"; } > evidence/environment.txt
+          (cd evidence && sha256sum raw.csv summary.csv audit.json certificate.svg tests.log environment.txt > sha256.txt)
+          cat evidence/audit.json
+          cat evidence/tests.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siegel-crt-v032
+          path: evidence/
+      - name: Archive verified evidence
+        if: github.ref == 'refs/heads/research/v0.32.0-crt'
+        run: |
+          mkdir -p results/v0.32.0-siegel-crt figures
+          cp evidence/* results/v0.32.0-siegel-crt/
+          cp evidence/certificate.svg figures/v0.32.0-siegel-crt-certificate.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/v0.32.0-siegel-crt figures/v0.32.0-siegel-crt-certificate.svg
+          git commit -m "evidence: archive finite CRT graph certificates"
+          git push origin HEAD:research/v0.32.0-crt
