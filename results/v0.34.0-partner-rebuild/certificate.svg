@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420">
+<rect width="800" height="420" fill="white"/>
+<text x="20" y="25" font-size="16">Finite rebuild: completed cycles (state-dependent traces)</text>
+<text x="20" y="65" font-size="12">limit=0, donors=1: 5110/9000</text>
+<rect x="240" y="49" width="295.24444444444447" height="22" fill="#396994"/>
+<text x="20" y="118" font-size="12">limit=0, donors=4: 8143/9000</text>
+<rect x="240" y="102" width="470.4844444444444" height="22" fill="#396994"/>
+<text x="20" y="171" font-size="12">limit=0, donors=8: 8865/9000</text>
+<rect x="240" y="155" width="512.2" height="22" fill="#396994"/>
+<text x="20" y="224" font-size="12">limit=64, donors=1: 6573/9000</text>
+<rect x="240" y="208" width="379.7733333333333" height="22" fill="#396994"/>
+<text x="20" y="277" font-size="12">limit=64, donors=4: 8989/9000</text>
+<rect x="240" y="261" width="519.3644444444444" height="22" fill="#396994"/>
+<text x="20" y="330" font-size="12">limit=64, donors=8: 9000/9000</text>
+<rect x="240" y="314" width="520.0" height="22" fill="#396994"/>
+<text x="20" y="400" font-size="12">Not paired identical operations after diverging states. No time/space guarantee.</text></svg>
