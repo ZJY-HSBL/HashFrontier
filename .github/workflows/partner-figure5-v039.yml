@@ -1,0 +1,40 @@
+name: Partner conditional Figure 5 dependency
+on:
+  push:
+    branches: [research/v0.39.0-figure5]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run conditional Figure 5 dependency audit
+        run: |
+          mkdir -p evidence
+          c++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Iinclude src/partner_figure5_audit.cpp -o /tmp/hf-figure5
+          /tmp/hf-figure5 --test > evidence/tests.log
+          /tmp/hf-figure5 > evidence/raw.csv
+          python3 scripts/report_partner_figure5_v039.py evidence
+          c++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude src/partner_figure5_audit.cpp -o /tmp/hf-figure5-san
+          /tmp/hf-figure5-san --test >> evidence/tests.log
+          { git rev-parse HEAD; uname -a; lscpu; c++ --version; printf 'Run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"; } > evidence/environment.txt
+          (cd evidence && sha256sum raw.csv summary.csv audit.json tests.log environment.txt > sha256.txt)
+          cat evidence/audit.json
+          cat evidence/tests.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: partner-figure5-v039
+          path: evidence/
+      - name: Archive verified evidence
+        if: github.ref == 'refs/heads/research/v0.39.0-figure5'
+        run: |
+          mkdir -p results/v0.39.0-partner-figure5
+          cp evidence/* results/v0.39.0-partner-figure5/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/v0.39.0-partner-figure5
+          git commit -m "evidence: archive conditional Figure 5 dependency audit"
+          git push origin HEAD:research/v0.39.0-figure5

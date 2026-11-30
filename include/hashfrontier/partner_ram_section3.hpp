@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <stdexcept>
 #include <unordered_map>
@@ -27,6 +28,12 @@ private:
     std::unordered_map<std::uint64_t,std::size_t> logical_slot_; // External retrieval oracle.
     std::size_t populated_words_=0;
     mutable Stats stats_{};
+    bool hashed_bins_=false;
+    std::uint64_t bin_salt_=0;
+    std::function<std::optional<std::size_t>(std::uint64_t)> retrieval_;
+    mutable std::uint64_t retrieval_calls_=0, encoded_hits_=0, fallback_calls_=0;
+    mutable bool reads_only_=false;
+    std::size_t hashed_bin(std::uint64_t x)const{return mix(x^bin_salt_)%bins_;}
     static std::uint64_t mix(std::uint64_t x) {
         x+=0x9e3779b97f4a7c15ULL;
         x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;
@@ -38,7 +45,15 @@ private:
         const std::size_t group=word/(B_/2);
         return group*B_ + word%(B_/2);
     }
-    std::size_t original_slot(std::uint64_t x) const {return logical_slot_.at(x);}
+    std::size_t original_slot(std::uint64_t x) const {
+        if(reads_only_)throw std::logic_error("retrieval invoked during independent RAM read");
+        ++retrieval_calls_;
+        if(retrieval_){
+            auto v=retrieval_(x);
+            if(v){if(*v>=slots_)throw std::logic_error("retrieval slot range");++encoded_hits_;return *v;}
+        }
+        ++fallback_calls_;return logical_slot_.at(x);
+    }
     std::size_t original_bin(std::uint64_t x) const {return original_slot(x)/B_;}
     bool is_self_loop(std::size_t p) const {return original_slot(physical_[p])==p;}
     std::size_t partner_bin(std::uint64_t encoded) const {return half_+static_cast<std::size_t>(encoded);}
@@ -57,15 +72,15 @@ private:
         return std::nullopt;
     }
 public:
-    PartnerRAMSection3(std::size_t bins,std::size_t bin_size,std::uint64_t seed)
+    PartnerRAMSection3(std::size_t bins,std::size_t bin_size,std::uint64_t seed,bool hashed_bins=false)
      :bins_(bins),B_(bin_size),half_(bins/2),slots_(bins*bin_size),rng_(mix(seed)),
-      physical_(slots_),masks_(bins*bin_size/4){
+      physical_(slots_),masks_(bins*bin_size/4),hashed_bins_(hashed_bins),bin_salt_(mix(seed^0x3a68e852ULL)){
         if(bins<4 || (bins&(bins-1)) || B_<4 || (B_&1) || slots_>10000000ULL)
             throw std::invalid_argument("bins must be power-of-two >=4; B even >=4; n<=1e7");
         logical_slot_.reserve(slots_*2);
         for(std::size_t i=0;i<slots_;++i){
             std::uint64_t key=rand64();
-            while(!key || logical_slot_.count(key))key=rand64();
+            while(!key || logical_slot_.count(key) || (hashed_bins_&&hashed_bin(key)!=i/B_))key=rand64();
             physical_[i]=key;logical_slot_.emplace(key,i);
         }
         for(auto &m:masks_)m=rand64()%half_;
@@ -76,6 +91,24 @@ public:
     std::size_t word_alphabet() const {return half_;}
     std::size_t encoded_words() const {return populated_words_;}
     Stats stats() const {return stats_;}
+    // Finite Figure 5 fixture: actual h(x) is computed without retrieval.
+    void set_retrieval(std::function<std::optional<std::size_t>(std::uint64_t)> f){
+        if(!hashed_bins_)throw std::logic_error("independent bin hash required");
+        retrieval_=std::move(f);
+    }
+    void guard_reads(bool on)const{reads_only_=on;}
+    std::uint64_t retrieval_calls()const{return retrieval_calls_;}
+    std::uint64_t encoded_hits()const{return encoded_hits_;}
+    std::uint64_t fallback_calls()const{return fallback_calls_;}
+    std::size_t fixture_bin(std::uint64_t x)const{
+        if(!hashed_bins_)throw std::logic_error("fixture hash disabled");
+        return hashed_bin(x);
+    }
+    std::vector<std::pair<std::uint64_t,std::size_t>> fixture_keys()const{
+        std::vector<std::pair<std::uint64_t,std::size_t>> out(logical_slot_.begin(),logical_slot_.end());
+        std::sort(out.begin(),out.end(),[](const auto& a,const auto& b){return a.second<b.second;});
+        return out;
+    }
     void reset_stats(){stats_={};}
     // Algorithm 1: logical address of x is physical location of x's partner.
     std::size_t find_partner(std::uint64_t x) const {return original_slot(x);}
@@ -93,7 +126,8 @@ public:
         if(word>=num_words())throw std::out_of_range("word");
         ++stats_.reads;
         // Algorithm 2: key physically in index slot discloses partner bin.
-        const std::size_t h=original_bin(physical_[index_slot(word)]);
+        const auto x=physical_[index_slot(word)];
+        const std::size_t h=hashed_bins_?hashed_bin(x):original_bin(x);
         if(h<half_)return std::nullopt;
         return (h-half_) ^ static_cast<std::size_t>(masks_[word]);
     }

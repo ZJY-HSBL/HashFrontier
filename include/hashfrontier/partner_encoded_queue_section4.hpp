@@ -78,14 +78,17 @@ public:
 private:
  Stats s_;
 public:
- PartnerQueueRAMImpl(S m,S B,U seed,const std::vector<S>& initial)
- :dense_(m/2,B,seed),sparse_(m/2,B,seed^0x9e3779b97f4a7c15ULL),words_(m*B/10),
+ PartnerQueueRAMImpl(S m,S B,U seed,const std::vector<S>& initial,bool hashed_bins=false)
+ :dense_(m/2,B,seed,hashed_bins),sparse_(m/2,B,seed^0x9e3779b97f4a7c15ULL,hashed_bins),words_(m*B/10),
  queue_(words_,m*B/40,m/4,S(std::sqrt(double(B)))){
   if(m<8||m%8||B%10||initial.size()!=words_)throw std::invalid_argument("shape");
   for(S i=0;i<words_;++i)if(!dense_.write(i,initial[i]))throw std::runtime_error("dense init");
  }
  S words()const{return words_;} S alphabet()const{return dense_.word_alphabet();}
  S pending()const{return queue_.size(sparse_);} S capacity()const{return queue_.capacity();}
+ // Conditional Figure 5 adapter. External address index remains.
+ PartnerRAMSection3& fixture_group(S g){if(g>1)throw std::out_of_range("group");return g?sparse_:dense_;}
+ const PartnerRAMSection3& fixture_group(S g)const{if(g>1)throw std::out_of_range("group");return g?sparse_:dense_;}
  S queue_cells()const{return queue_.cells();} Stats stats()const{return s_;}
  S read(S i)const{if(i>=words_)throw std::out_of_range("read");auto v=sparse_.read(i);return v?*v:dense_.read(i).value();}
  bool write(S i,S v,S budget=100){

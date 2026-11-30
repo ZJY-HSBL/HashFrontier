@@ -198,3 +198,7 @@ add_test(NAME partner_section4_encoded_queue_oracle COMMAND hf_partner_encoded_q
 add_executable(hf_partner_journal_audit src/partner_journal_audit.cpp)
 target_link_libraries(hf_partner_journal_audit PRIVATE hashfrontier)
 add_test(NAME partner_section4_journal_oracle COMMAND hf_partner_journal_audit --test)
+
+add_executable(hf_partner_figure5_audit src/partner_figure5_audit.cpp)
+target_link_libraries(hf_partner_figure5_audit PRIVATE hashfrontier)
+add_test(NAME partner_section4_figure5_oracle COMMAND hf_partner_figure5_audit --test)
