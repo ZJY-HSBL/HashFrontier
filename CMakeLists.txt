@@ -190,3 +190,7 @@ add_test(NAME partner_section4_rebuild_oracle COMMAND hf_partner_rebuild_audit -
 add_executable(hf_partner_advanced_ram_audit src/partner_advanced_ram_audit.cpp)
 target_link_libraries(hf_partner_advanced_ram_audit PRIVATE hashfrontier)
 add_test(NAME partner_section4_advanced_ram_oracle COMMAND hf_partner_advanced_ram_audit --test)
+
+add_executable(hf_partner_encoded_queue_audit src/partner_encoded_queue_audit.cpp)
+target_link_libraries(hf_partner_encoded_queue_audit PRIVATE hashfrontier)
+add_test(NAME partner_section4_encoded_queue_oracle COMMAND hf_partner_encoded_queue_audit --test)
