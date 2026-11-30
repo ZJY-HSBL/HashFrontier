@@ -8,7 +8,7 @@ on:
       - '.github/workflows/siegel-product-v030.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   audit:
     runs-on: ubuntu-24.04
@@ -26,8 +26,21 @@ jobs:
           /tmp/hf-product-san --test >> evidence/tests.log
           { git rev-parse HEAD; uname -a; lscpu; c++ --version; } > evidence/environment.txt
           (cd evidence && sha256sum raw.csv summary.csv audit.json certificate.svg tests.log environment.txt > sha256.txt)
+          printf 'Run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> evidence/environment.txt
+          (cd evidence && sha256sum raw.csv summary.csv audit.json certificate.svg tests.log environment.txt > sha256.txt)
           cat evidence/audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: siegel-product-v030
           path: evidence/
+      - name: Archive successful evidence on the research branch
+        if: github.ref == 'refs/heads/research/v0.30.0-product'
+        run: |
+          mkdir -p results/v0.30.0-siegel-product figures
+          cp evidence/{raw.csv,summary.csv,audit.json,environment.txt,sha256.txt,tests.log,certificate.svg} results/v0.30.0-siegel-product/
+          cp evidence/certificate.svg figures/v0.30.0-siegel-product-certificate.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/v0.30.0-siegel-product figures/v0.30.0-siegel-product-certificate.svg
+          git commit -m "evidence: archive verified v0.30.0 cloud product certificates"
+          git push origin HEAD:research/v0.30.0-product

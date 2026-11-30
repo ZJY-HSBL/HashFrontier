@@ -103,6 +103,10 @@ static void tests(){
  Masks m{7,11};auto b=base_audit(m);ck(!b.peel_bad&&!b.xor_bad);
  auto e=exact(product(m,4),9);ck(e.count==15&&e.exp_bad>0&&!e.peel_bad&&!e.xor_bad);
  peel(m,4,{0,1,2,3});
+ // Positive order-four control with four overlapping rows and private outputs.
+ m={3,5,9,17};b=base_audit(m);ck(!b.peel_bad&&!b.xor_bad);
+ e=exact(product(m,5),4);ck(e.count==2516&&!e.peel_bad&&!e.xor_bad);
+ peel(m,5,{0,5,10,15});
  // Repeated rows cause both failures and transfer by a fixed coordinate.
  m={3,3};b=base_audit(m);auto p=product(m,2);ck(b.peel_bad&&b.xor_bad);
  embedded(p,2,b.peel_witness,false);embedded(p,2,b.xor_witness,true);
@@ -115,5 +119,6 @@ int main(int argc,char** argv){
  // tests log is separate from CSV (the first line is removed by the workflow).
  std::cout<<"mode,n,r,d,seed,base_subsets,base_peel_bad,base_xor_bad,product_subsets,product_exp_bad,product_peel_bad,product_xor_bad,sampled_peels\n";
  for(unsigned n:{4u,6u,8u})for(unsigned r:{n-1,n})for(unsigned d:{2u,3u})for(unsigned s=1;s<=4;++s)row("exact",n,r,d,s,true);
+ for(unsigned n:{4u,6u,8u})for(unsigned d:{2u,3u})for(unsigned s=1;s<=4;++s)row("control",n,2*n,d,s,true);
  for(unsigned n:{16u,24u,32u})for(unsigned r:{n/2,3*n/4,n-1})for(unsigned d:{3u,4u,5u})for(unsigned s=1;s<=20;++s)row("transfer",n,r,d,s,false);
 }
