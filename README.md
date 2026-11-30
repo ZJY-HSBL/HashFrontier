@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.40.0 | 后备区内部元数据与长周期横向测试
+
+48组真实云端实验，14,400次删除/后备元素提取尝试，10,824次完成替换，25,272次状态检查，98,728次编码字写入，21,648次外层暂存复制；ASan/UBSan强制中止测试通过。后备链表指针、桶头和空槽位置内部编码，**仍保留独立固定键RAM、外部后备键检索及外层暂存复制，未完成完整Section 4/Algorithm 5。** 65,536槽、320轮、108次统一动态实验已启动，发布准备时尚未完成，不报告未核验数据，不计算HF-Score。
+
+[后备区报告](docs/STOC25-PARTNER-BACKYARD-META-v0.40.0.md) · [原始数据](results/v0.40.0-partner-backyard-meta/raw.csv) · [长周期协议](docs/SHARED-TRACE-LONG-v0.40.0.md) · [长周期云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46396461959)
+
+![Backyard metadata audit](figures/v0.40.0-partner-backyard-meta.svg)
+
 ## v0.39.0 | Partner Hashing Figure 5 读取与检索依赖验证
 
 54组真实云端实验，16,200次写入尝试，3,628,800次独立读取未调用检索结构，16,254次完整状态检查；写入实际触发6,515次内部编码偏移查询和275,753次外部回退。ASan/UBSan通过。固定键偏移部分内部编码（重复配置中的2,628/120,960键实例），直接计算哈希桶。**外部键地址索引、回退映射、掩码仍存在；未实现完整DMPP06或Algorithm 5高级RAM更新，不宣称完整散列表及复杂度保证，不计算HF-Score。**
