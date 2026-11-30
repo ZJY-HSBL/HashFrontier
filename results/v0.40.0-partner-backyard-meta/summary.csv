@@ -1,0 +1,3 @@
+budget,rows,donor_attempts,direct_attempts,cycles,promotions,missing,rejected,insert_retries,staging,word_writes,checks
+4,24,3600,3600,5412,1812,1788,0,0,10824,49364,12636
+100,24,3600,3600,5412,1812,1788,0,0,10824,49364,12636

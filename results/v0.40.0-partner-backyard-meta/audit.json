@@ -1,0 +1,35 @@
+{
+  "valid": true,
+  "finite_only": true,
+  "rows": 48,
+  "summary": [
+    {
+      "budget": 4,
+      "rows": 24,
+      "donor_attempts": 3600,
+      "direct_attempts": 3600,
+      "cycles": 5412,
+      "promotions": 1812,
+      "missing": 1788,
+      "rejected": 0,
+      "insert_retries": 0,
+      "staging": 10824,
+      "word_writes": 49364,
+      "checks": 12636
+    },
+    {
+      "budget": 100,
+      "rows": 24,
+      "donor_attempts": 3600,
+      "direct_attempts": 3600,
+      "cycles": 5412,
+      "promotions": 1812,
+      "missing": 1788,
+      "rejected": 0,
+      "insert_retries": 0,
+      "staging": 10824,
+      "word_writes": 49364,
+      "checks": 12636
+    }
+  ]
+}
