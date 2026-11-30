@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.38.0 | Partner Hashing 局部撤销与全量复制消除
+
+同一输入逐操作对照72组、每种实现21,600次写入尝试，21,672次逻辑及物理编码（含随机数状态）一致性检查全部通过。旧版实测30,023次全量复制，新版0次，30,023次局部事务，106,146项改动记录，1,355次回滚，单次最多9项记录。ASan/UBSan及强制失败回滚测试通过。**临时撤销向量、外部检索和掩码仍存在；未实测延迟，不声称原论文复杂度保证，不计算HF-Score。** v0.37.0统一数据对照保留。
+
+[报告](docs/STOC25-PARTNER-JOURNAL-v0.38.0.md) · [原始数据](results/v0.38.0-partner-journal/raw.csv) · [云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46394017244)
+
+![Paired rollback audit](figures/v0.38.0-partner-journal.svg)
+
 ## v0.37.0 | 统一数据跨论文云端对照
 
 同一台 Intel Xeon 6975P-C GitHub runner、9份完全相同的二进制轨迹、70/85/95%负载、8192请求槽、3个种子。12种动态实现和14种静态实现共234次尝试，231次完整通过；Basic Bubble-up 在95%负载的3次动态实验触发驱逐上限，全部保留。TPHT、ZombieHT 使用固定作者源码；Bubble-up 为有限实现，Partner Hashing 未完成而单列。95%动态组 Flattened TPHT 的更新 P99 中位数为86 ns，Chained 为117 ns。**非正式L3、非统一64位值实验，内存口径不同，不计算HF-Score。**
