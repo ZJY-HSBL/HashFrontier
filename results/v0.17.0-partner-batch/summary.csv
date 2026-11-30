@@ -1,7 +1,7 @@
 method,B,seeded_runs,mutation_attempts,mutation_committed,mutation_completion_pct,median_ns_per_attempt
-disjoint_old,16,9,6768,0,0.0,236.453
-disjoint_old,32,9,6876,0,0.0,291.209
-disjoint_old,64,9,6912,0,0.0,391.109
-prestate_reuse,16,9,13500,13500,100.0,631.623
-prestate_reuse,32,9,13500,13500,100.0,876.527
-prestate_reuse,64,9,13500,13500,100.0,1474.85
+disjoint_old,16,9,6768,0,0.0,161.668
+disjoint_old,32,9,6876,0,0.0,210.114
+disjoint_old,64,9,6912,0,0.0,292.196
+prestate_reuse,16,9,13500,13500,100.0,443.081
+prestate_reuse,32,9,13500,13500,100.0,641.871
+prestate_reuse,64,9,13500,13500,100.0,1079.65
