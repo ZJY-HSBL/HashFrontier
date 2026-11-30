@@ -1,16 +1,28 @@
-# v0.36.0 — Partner Hashing Figure 4 / Algorithm 11 encoded sparse queue
+# v0.37.0 — shared-trace cloud comparison
 
-[Independent cloud run 46390359684](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46390359684) succeeded: 72/72 cases, 21,600 attempted writes, 15,809 accepted, 5,791 queue-cap rejections, 21,672 reference-state checks. Native and ASan/UBSan regression passed. The finite queue encodes head, count and multiword addresses inside the final mB/40 sparse words; there is no persistent external FIFO.
+[Independent cloud run 46391697883](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46391697883): 234 attempts, 231 complete (105/108 dynamic, 126/126 static). Three dynamic Basic Bubble-up runs at 95% load hit the core eviction limit; all failures preserved. All complete cases passed membership checks and matching trace fingerprints. Nine binary traces, 8192 requested slots, 70/85/95% load, seeds 101–103, 16 churn cycles. One Intel Xeon 6975P-C GitHub runner, GCC 13.3, not frozen formal host.
 
-| Dense sample budget | Attempts | Accepted | Queue full | Pending at end (sum) | Maximum dense samples/write |
-|---:|---:|---:|---:|---:|---:|
-| 0 | 5400 | 2046 | 3354 | 117 | 0 |
-| 1 | 5400 | 2963 | 2437 | 102 | 1 |
-| 4 | 5400 | 5400 | 0 | 0 | 4 |
-| 100 | 5400 | 5400 | 0 | 0 | 10 |
+## 95% dynamic load (median across complete seeds, ns/op)
 
-No observed staging or pop failure. The 30,023 full sparse-state staging copies are explicitly counted, so this implementation cannot claim constant-time updates or no auxiliary memory. Ring layout and digit representation are finite engineering choices. The original external retrieval oracle, masks and seed state remain. No complete Figure 5/DMPP06 integration, mutable frontyard integration, Theorem 4.1 or Section 5 resizing. No latency ranking or HF-Score. Source is user-provided arXiv:2503.13628v1 PDF pp.16–18; only the derived implementation and results are committed.
+| Algorithm | Completed | Hit ns | Miss ns | Insert ns | Delete ns | Update P99 ns | Reported bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| std_unordered_set | 3/3 | 48.644 | 51.252 | 59.658 | 68.022 | 99.0 | — |
+| linear_tombstone | 3/3 | 58.279 | 1474.61 | 1300.422 | 60.445 | 5664.0 | 131072.0 |
+| linear_backshift | 3/3 | 44.508 | 130.982 | 90.799 | 327.934 | 1347.0 | 131072.0 |
+| robin_hood | 3/3 | 53.311 | 58.58 | 404.431 | 187.284 | 1835.0 | 131072.0 |
+| tpht_flatten | 3/3 | 43.73 | 38.045 | 44.88 | 46.209 | 86.0 | 134785.0 |
+| tpht_chained | 3/3 | 55.75 | 50.905 | 67.88 | 73.702 | 117.0 | 87092.0 |
+| bubble_up_basic | 0/3 | — | — | — | — | — | — |
+| bubble_appendix_c | 3/3 | 54.636 | 55.336 | 4266.485 | 54.931 | 7523.0 | 131072.0 |
+| zombie_RHM | 3/3 | 53.818 | 48.585 | 692.905 | 827.447 | 5438.0 | 126311.0 |
+| zombie_TRHM | 3/3 | 64.131 | 55.458 | 257.4 | 72.475 | 1350.0 | 127455.0 |
+| zombie_GZHM | 3/3 | 61.738 | 53.235 | 654.623 | 69.183 | 2915.0 | 127455.0 |
+| zombie_GZHM_ADAPTIVE | 3/3 | 62.043 | 54.034 | 548.421 | 68.813 | 2415.0 | 127455.0 |
 
-[Raw](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.36.0-partner-queue/raw.csv) · [Audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.36.0-partner-queue/audit.json)
+TPHT Flattened shows low measured latency across this pilot; Chained has the smallest nonmissing reported table payload at 95% (87,092 B), but native and local memory definitions differ, and standard-library allocation is unmeasured. Basic Bubble-up is a finite diagnostic deletion extension, not the original theorem, and is excluded from complete 95% dynamic cohorts. Appendix C is finite and its costly rebuilds remain included. Advanced/Appendix B participate in static only. Partner Hashing, DMPP06 and Siegel are still partial/conditional and not comparable full dynamic dictionaries. No formal ranking, no HF-Score. Timings are per-operation steady_clock measurements, not throughput or equivalent 64-bit-value workloads. Static and dynamic tracks differ and must not be combined.
 
-![Encoded queue diagnostic](https://github.com/ZJY-HSBL/HashFrontier/blob/main/figures/v0.36.0-partner-queue.svg)
+Algorithms 4/5 v0.35.0 failure traced to non-fast-forward archival push (27/27 tests, sanitizer, 60 observations and artifact all passed); historical results workflow now uploads artifacts without replacing versioned evidence on main.
+
+[All results and raw logs](https://github.com/ZJY-HSBL/HashFrontier/tree/main/results/v0.37.0-shared-trace) · [summary](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.37.0-shared-trace/summary.csv) · [completeness](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.37.0-shared-trace/completeness.csv)
+
+![95% dynamic update P99](https://github.com/ZJY-HSBL/HashFrontier/blob/main/figures/v0.37.0-shared-trace-p99.svg)

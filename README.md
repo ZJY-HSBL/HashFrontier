@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.37.0 | 统一数据跨论文云端对照
+
+同一台 Intel Xeon 6975P-C GitHub runner、9份完全相同的二进制轨迹、70/85/95%负载、8192请求槽、3个种子。12种动态实现和14种静态实现共234次尝试，231次完整通过；Basic Bubble-up 在95%负载的3次动态实验触发驱逐上限，全部保留。TPHT、ZombieHT 使用固定作者源码；Bubble-up 为有限实现，Partner Hashing 未完成而单列。95%动态组 Flattened TPHT 的更新 P99 中位数为86 ns，Chained 为117 ns。**非正式L3、非统一64位值实验，内存口径不同，不计算HF-Score。**
+
+[完整报告](docs/SHARED-TRACE-PILOT-v0.37.0.md) · [汇总](results/v0.37.0-shared-trace/summary.csv) · [全部失败及成功](results/v0.37.0-shared-trace/completeness.csv) · [云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46391697883)
+
+![Shared trace P99](figures/v0.37.0-shared-trace-p99.svg)
+
 ## v0.36.0 | Partner Hashing Sparse RAM 内部队列编码
 
 基于原文 Figure 4 / Algorithm 11，将缓冲地址、队首和长度编码到最后 mB/40 个 Sparse RAM 字中，不再使用持久外部 FIFO。72组真实云端实验，21,600次写入尝试、21,672次状态检查；100次采样预算组5,400次写入全部接受，无积压，单次实际最多10次 Dense 采样。ASan/UBSan 回归通过。**仍有外部检索、随机掩码和30,023次全量暂存复制，不能宣称无元数据或常数时间。** 未完成 Figure 5 完整依赖集成或第5节扩缩容，不计算 HF-Score。
