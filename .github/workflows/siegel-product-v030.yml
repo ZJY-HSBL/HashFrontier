@@ -1,0 +1,33 @@
+name: Siegel product order-four certification
+on:
+  push:
+    branches: [research/v0.30.0-product]
+    paths:
+      - 'src/siegel_product_audit.cpp'
+      - 'scripts/report_siegel_product_v030.py'
+      - '.github/workflows/siegel-product-v030.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, run and audit actual evidence
+        run: |
+          mkdir -p evidence
+          c++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Iinclude src/siegel_product_audit.cpp -o /tmp/hf-product
+          /tmp/hf-product --test > evidence/tests.log
+          /tmp/hf-product | tail -n +2 > evidence/raw.csv
+          python3 scripts/report_siegel_product_v030.py evidence/raw.csv evidence
+          c++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude src/siegel_product_audit.cpp -o /tmp/hf-product-san
+          /tmp/hf-product-san --test >> evidence/tests.log
+          { git rev-parse HEAD; uname -a; lscpu; c++ --version; } > evidence/environment.txt
+          (cd evidence && sha256sum raw.csv summary.csv audit.json certificate.svg tests.log environment.txt > sha256.txt)
+          cat evidence/audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siegel-product-v030
+          path: evidence/
