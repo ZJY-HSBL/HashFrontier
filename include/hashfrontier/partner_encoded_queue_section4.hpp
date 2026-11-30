@@ -34,7 +34,7 @@ public:
  S head(const PartnerRAMSection3& r)const{return get(r,start_,head_digits_);}
  S size(const PartnerRAMSection3& r)const{return get(r,start_+head_digits_,count_digits_);}
  S at(const PartnerRAMSection3& r,S i)const{if(i>=size(r))throw std::out_of_range("queue");return get(r,slot((head(r)+i)%cap_),addr_digits_);}
- // Caller stages mutations on a candidate copy; failure may mutate candidate.
+ // Caller stages with a copy or undo log; failed mutations require rollback.
  bool push(PartnerRAMSection3& r,S x,S& samples,Log* log=nullptr)const{
   auto n=size(r),h=head(r);if(n>=cap_||x>=start_)return false;
   return put(r,slot((h+n)%cap_),addr_digits_,x,samples,log)&&put(r,start_+head_digits_,count_digits_,n+1,samples,log);
@@ -95,7 +95,7 @@ public:
   PartnerSparseEdit<Journal> staged(sparse_);
   if constexpr(Journal)++s_.journal_transactions;else ++s_.staging_copies;
   S samples=0;
-  bool ok=present||queue_.push(staged,i,samples,log);
+  bool ok=present||queue_.push(staged.ram(),i,samples,staged.log());
   S left=100;if(ok)ok=staged.ram().write_budgeted(i,v,left,staged.log());
   s_.queue_samples+=samples+100-left;
   record_edit(staged,ok);
