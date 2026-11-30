@@ -235,6 +235,12 @@ public:
         for(std::size_t w=0;w<words();++w)if(read_ram(w)!=ram[w])return false;
         return true;
     }
+    // Explicit snapshot for the finite whole-table rebuild, not an O(1) operation.
+    std::vector<std::uint64_t> snapshot_keys()const{
+        std::vector<std::uint64_t> out;out.reserve(size());
+        for(auto k:A_)if(k)out.push_back(k);
+        return out;
+    }
     std::size_t physical_bytes()const{return A_.capacity()*sizeof(std::uint64_t);}
     std::size_t external_metadata_min_bytes()const{
         return masks_.size()*sizeof(std::uint64_t)+counts_.size()*sizeof(std::size_t)

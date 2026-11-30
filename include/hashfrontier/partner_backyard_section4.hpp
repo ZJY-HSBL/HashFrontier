@@ -42,6 +42,8 @@ public:
  bool has_hole()const{return hole_!=nil;}
  Stats stats()const{return stats_;}
  S donor_count(S b)const{S n=0;for(S i=head_.at(b);i!=nil;i=next_[i])++n;return n;}
+ std::vector<U> snapshot_keys()const{auto out=front_.snapshot_keys();for(auto k:back_)if(k)out.push_back(k);return out;}
+ std::optional<S> read_ram(S w)const{return front_.read_ram(w);}
  S ram_words()const{return front_.words();}
  S ram_alphabet()const{return front_.alphabet();}
  bool write_ram(S w,std::optional<S> v){return front_.write_ram(w,v);}

@@ -1,0 +1,46 @@
+name: Partner Section 4 finite rebuild
+on:
+  push:
+    branches: [research/v0.34.0-rebuild]
+    paths:
+      - 'include/hashfrontier/partner_rebuild_section4.hpp'
+      - 'src/partner_rebuild_audit.cpp'
+      - 'scripts/report_partner_rebuild_v034.py'
+      - '.github/workflows/partner-rebuild-v034.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run actual rebuild and reference checks
+        run: |
+          mkdir -p evidence
+          c++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Iinclude src/partner_rebuild_audit.cpp -o /tmp/hf-rebuild
+          /tmp/hf-rebuild --test > evidence/tests.log
+          /tmp/hf-rebuild > evidence/raw.csv
+          python3 scripts/report_partner_rebuild_v034.py evidence
+          c++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude src/partner_rebuild_audit.cpp -o /tmp/hf-rebuild-san
+          /tmp/hf-rebuild-san --test >> evidence/tests.log
+          { git rev-parse HEAD; uname -a; lscpu; c++ --version; printf 'Run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"; } > evidence/environment.txt
+          (cd evidence && sha256sum raw.csv summary.csv audit.json certificate.svg tests.log environment.txt > sha256.txt)
+          cat evidence/audit.json
+          cat evidence/tests.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: partner-rebuild-v034
+          path: evidence/
+      - name: Archive verified evidence
+        if: github.ref == 'refs/heads/research/v0.34.0-rebuild'
+        run: |
+          mkdir -p results/v0.34.0-partner-rebuild figures
+          cp evidence/* results/v0.34.0-partner-rebuild/
+          cp evidence/certificate.svg figures/v0.34.0-partner-rebuild.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/v0.34.0-partner-rebuild figures/v0.34.0-partner-rebuild.svg
+          git commit -m "evidence: archive verified rebuild experiments"
+          git push origin HEAD:research/v0.34.0-rebuild

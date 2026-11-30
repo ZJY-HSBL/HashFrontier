@@ -182,3 +182,7 @@ add_test(NAME siegel_crt_joint_law_oracle COMMAND hf_siegel_crt_audit --test)
 add_executable(hf_partner_backyard_audit src/partner_backyard_audit.cpp)
 target_link_libraries(hf_partner_backyard_audit PRIVATE hashfrontier)
 add_test(NAME partner_section4_backyard_oracle COMMAND hf_partner_backyard_audit --test)
+
+add_executable(hf_partner_rebuild_audit src/partner_rebuild_audit.cpp)
+target_link_libraries(hf_partner_rebuild_audit PRIVATE hashfrontier)
+add_test(NAME partner_section4_rebuild_oracle COMMAND hf_partner_rebuild_audit --test)
