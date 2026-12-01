@@ -1,0 +1,8 @@
+{
+  "cases": 11,
+  "expected_failures": 9,
+  "reproduced": 9,
+  "controls_complete": 2,
+  "trace_hashes_verified": true,
+  "diagnostic_only": true
+}
