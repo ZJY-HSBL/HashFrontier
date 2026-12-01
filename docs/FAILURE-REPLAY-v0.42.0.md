@@ -1,0 +1,3 @@
+# Failure replay v0.42.0 research candidate
+
+Regenerate the nine previously failing cases (six finite Basic Bubble-up, three pinned author TRHM) and two previously passing controls. Verify regenerated trace SHA-256 against the archived v0.40.0 manifest. Diagnostic harness preserves the same table-operation order and full oracle scan order, omits timing instrumentation, and records first observable failure phase, 1-based cycle and operation index, key and reason. Cycle zero denotes initialization. A detected query failure does not identify the exact earlier corrupting update. No extra probes before failure, no author-core changes, no latency comparison. Any nonreproduced case or process-level failure is retained. Source evidence v0.41.0.
