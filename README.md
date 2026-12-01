@@ -1,5 +1,13 @@
 # HashFrontier
 
+## v0.41.0 | 65,536槽、320轮统一动态实验验收
+
+12种实现、9份同源轨迹、108次尝试、99次完成，成功运行累计85,700,160次键替换。Basic Bubble-up 在85%/95%各3次触发驱逐上限，作者 TRHM 在95%三次均出现查询正确性异常；不删除失败、不填补延迟。95%组 TPHT Flattened 更新P99中位数110 ns、Chained 180 ns，Zombie Adaptive 1,913 ns。AMD EPYC 7763 与上一轮 Intel Xeon 环境不同，不做跨机器因果性能结论；不计算HF-Score。
+
+[完整报告](docs/SHARED-TRACE-ACCEPTANCE-v0.41.0.md) · [原始结果及失败日志](results/v0.40.0-long-trace/) · [云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46396461959)
+
+![Long trace update P99](figures/v0.41.0-long-trace-p99.svg)
+
 ## v0.40.0 | 后备区内部元数据与长周期横向测试
 
 48组真实云端实验，14,400次删除/后备元素提取尝试，10,824次完成替换，25,272次状态检查，98,728次编码字写入，21,648次外层暂存复制；ASan/UBSan强制中止测试通过。后备链表指针、桶头和空槽位置内部编码，**仍保留独立固定键RAM、外部后备键检索及外层暂存复制，未完成完整Section 4/Algorithm 5。** 65,536槽、320轮、108次统一动态实验已启动，发布准备时尚未完成，不报告未核验数据，不计算HF-Score。

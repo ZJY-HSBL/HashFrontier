@@ -1,0 +1,1 @@
+algorithm,scenario,seed,load_pct,requested_capacity,initial_keys,trace_sha256,query_sha256,status,correct,build_ns_per_key,hit_ns_per_op,miss_ns_per_op,author_reported_memory_bytes
