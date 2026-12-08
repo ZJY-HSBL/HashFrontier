@@ -1,6 +1,10 @@
 # HashFrontier
 
-## v0.41.0 | 65,536槽、320轮统一动态实验验收
+散列表实现与性能对照实验。以统一键替换轨迹比较不同散列方案的查询正确性、更新时间与失败率，保存原始记录、实验协议及失败日志。
+
+[Releases](https://github.com/ZJY-HSBL/HashFrontier/releases)
+
+## v0.41.0：65,536 槽动态更新实验
 
 12种实现、9份同源轨迹、108次尝试、99次完成，成功运行累计85,700,160次键替换。Basic Bubble-up 在85%/95%各3次触发驱逐上限，作者 TRHM 在95%三次均出现查询正确性异常；不删除失败、不填补延迟。95%组 TPHT Flattened 更新P99中位数110 ns、Chained 180 ns，Zombie Adaptive 1,913 ns。AMD EPYC 7763 与上一轮 Intel Xeon 环境不同，不做跨机器因果性能结论；不计算HF-Score。
 
