@@ -1,0 +1,12 @@
+algorithm,load,seed,trace_sha256,expected_failure,status,cycle,phase,index,key,reason
+bubble_up_basic,85,101,6b4f0b8dc3a575819bd3d8448854e40abcdf79ca1873aef2895b9703bc97f24e,True,failure,30,insert,2202,17947525289826132009,basic bubble-up core eviction limit
+bubble_up_basic,85,102,62dca4bc8674d3ab9ad3fb9184cd1caff0a1158e1fe7ed8e884634557bcecbd3,True,failure,32,insert,1959,15090630250344331911,basic bubble-up core eviction limit
+bubble_up_basic,85,103,eab516034493a5f709aab0e32330e30a357af9cf7114aa7d40cf5a2cfe43dc56,True,failure,34,insert,2458,11653675779963978720,basic bubble-up core eviction limit
+bubble_up_basic,95,101,ae2d98429114cbec7a660f192584c1eeb46fceb76aebdca38eafb9e041830df9,True,failure,8,insert,1767,17572808577352120097,basic bubble-up core eviction limit
+bubble_up_basic,95,102,aacc3fddd002343624f81ac6c778569dd60e06d1aea4cde03044ce298ac7bc60,True,failure,7,insert,2941,15021528603944426251,basic bubble-up core eviction limit
+bubble_up_basic,95,103,99318b1194189fbb1256c89f58673597b9fbfa58ab658ff3c817a722528d5604,True,failure,8,insert,2761,15779743198979637970,basic bubble-up core eviction limit
+zombie_TRHM,95,101,ae2d98429114cbec7a660f192584c1eeb46fceb76aebdca38eafb9e041830df9,True,failure,124,full_scan,264,6406072157668714144,silent loss of live key
+zombie_TRHM,95,102,aacc3fddd002343624f81ac6c778569dd60e06d1aea4cde03044ce298ac7bc60,True,failure,128,hit,1,16739276588538607410,hit correctness failure
+zombie_TRHM,95,103,99318b1194189fbb1256c89f58673597b9fbfa58ab658ff3c817a722528d5604,True,failure,134,hit,18,3596556110775887837,hit correctness failure
+bubble_up_basic,70,101,f45393c8498a61c54db6acf6dd7b72e7e281ba81d3e3e37d632f7fbbfd1ae2ad,False,complete,320,complete,0,0,
+zombie_TRHM,85,101,6b4f0b8dc3a575819bd3d8448854e40abcdf79ca1873aef2895b9703bc97f24e,False,complete,320,complete,0,0,

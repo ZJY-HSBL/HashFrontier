@@ -216,7 +216,40 @@ static void benchmark_static(const std::string&alg,const Trace&t){
  std::cout<<alg<<",static_load_"<<t.load<<","<<t.seed<<","<<t.load<<","<<t.capacity<<","<<t.initial.size()<<","<<t.sha<<","<<digest(qs.str())<<",complete,true,"<<std::fixed<<std::setprecision(5)
  <<build/t.initial.size()<<","<<hit/hits.size()<<","<<miss/misses.size()<<","<<table->memory()<<"\n";
 }
+// Failure-only replay: same order of table operations and oracle checks as
+// benchmark(), no timing samples. Record the first observable divergence.
+static void diagnostic(const std::string& alg,const Trace& t){
+ std::size_t cycle=0,index=0;Key key=0;std::string phase="init";
+ auto report=[&](const std::string& status,std::string reason){
+  for(char& c:reason)if(c==','||c=='\n'||c=='\r')c=' ';
+  std::cout<<alg<<','<<t.load<<','<<t.seed<<','<<t.sha<<','<<status<<','<<cycle<<','<<phase<<','<<index<<','<<key<<','<<reason<<'\n';
+ };
+ try{
+  auto table=make_table(alg,t);
+  std::unordered_set<Key> oracle;oracle.reserve(t.capacity);
+  phase="build";index=0;
+  for(Key k:t.initial){key=k;++index;if(!table->insert(k)||!oracle.insert(k).second)throw std::runtime_error("build correctness failure");}
+  for(const auto& c:t.cycles){
+   ++cycle;
+   phase="erase";index=0;
+   for(Key k:c.gone){key=k;++index;if(!table->erase(k)||oracle.erase(k)!=1)throw std::runtime_error("delete correctness failure");}
+   phase="insert";index=0;
+   for(Key k:c.added){key=k;++index;if(!table->insert(k)||!oracle.insert(k).second)throw std::runtime_error("insert correctness failure");}
+   phase="hit";index=0;
+   for(Key k:c.hits){key=k;++index;if(!table->has(k)||!oracle.contains(k))throw std::runtime_error("hit correctness failure");}
+   phase="miss";index=0;
+   for(Key k:c.misses){key=k;++index;if(table->has(k)||oracle.contains(k))throw std::runtime_error("miss correctness failure");}
+   phase="occupancy";index=0;key=0;
+   if(oracle.size()!=t.initial.size())throw std::runtime_error("occupancy drift");
+   phase="full_scan";index=0;
+   for(Key k:oracle){key=k;++index;if(!table->has(k))throw std::runtime_error("silent loss of live key");}
+  }
+  phase="complete";index=0;key=0;report("complete","");
+ }catch(const std::exception& e){report("failure",e.what());}
+}
+
 int main(int argc,char**argv){try{
+ if(argc==4&&std::strcmp(argv[1],"diagnostic")==0){diagnostic(argv[2],load_trace(argv[3]));return 0;}
  if(argc>=2 && std::strcmp(argv[1],"generate")==0){generate(argc,argv);return 0;}
  if(argc!=4||(std::strcmp(argv[1],"run")!=0&&std::strcmp(argv[1],"run_static")!=0))throw std::runtime_error("usage: generate capacity pct seed cycles queries file | run[_static] algorithm trace.bin");
  Trace t=load_trace(argv[3]);if(std::strcmp(argv[1],"run_static")==0)benchmark_static(argv[2],t);else benchmark(argv[2],t);return 0;

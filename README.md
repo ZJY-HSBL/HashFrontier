@@ -4,6 +4,12 @@
 
 [Releases](https://github.com/ZJY-HSBL/HashFrontier/releases)
 
+## v0.42.0：异常轨迹重放
+
+9/9原失败复现，2/2正常对照完成320轮，原始轨迹SHA-256全部一致。Basic Bubble-up 85%首次异常第30–34轮、95%第7–8轮；作者TRHM 95%第124–134轮出现查询异常。仅定位首次可观测异常，不归因于论文理论，不修改作者算法。
+
+[报告](docs/FAILURE-REPLAY-v0.42.0.md) · [原始重放数据](results/v0.42.0-failure-replay/) · [云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46602814590)
+
 ## v0.41.0：65,536 槽动态更新实验
 
 12种实现、9份同源轨迹、108次尝试、99次完成，成功运行累计85,700,160次键替换。Basic Bubble-up 在85%/95%各3次触发驱逐上限，作者 TRHM 在95%三次均出现查询正确性异常；不删除失败、不填补延迟。95%组 TPHT Flattened 更新P99中位数110 ns、Chained 180 ns，Zombie Adaptive 1,913 ns。AMD EPYC 7763 与上一轮 Intel Xeon 环境不同，不做跨机器因果性能结论；不计算HF-Score。
