@@ -248,7 +248,62 @@ static void diagnostic(const std::string& alg,const Trace& t){
  }catch(const std::exception& e){report("failure",e.what());}
 }
 
+// Diagnostic only: direct author API, one additional read of the known
+// victim after each mutation in the target cycle; no edits to author core.
+static void watch_native(const Trace& t,size_t target,Key victim){
+ if(target==0||target>t.cycles.size())throw std::invalid_argument("watch cycle");
+ if(!g_init(t.capacity,64,0,float(t.load)/100.0f))throw std::runtime_error("native init");
+ struct Cleanup{~Cleanup(){g_destroy();}} cleanup;
+ std::unordered_set<Key> oracle;oracle.reserve(t.capacity);
+ constexpr auto flags=QF_NO_LOCK|QF_KEY_IS_HASH;
+ size_t cycle=0,index=0,watch_checks=0,raw_calls=0;
+ Key op=0;std::string phase="build";
+ int raw=0,probe=0;bool expected=false;
+ uint64_t before_cd=0,after_cd=0,before_nelts=0,after_nelts=0;
+ auto lookup=[&](Key k){uint64_t value=0;++raw_calls;return hm_lookup(&g_hashmap,k,&value,flags);};
+ auto snap_before=[&](){before_cd=g_hashmap.metadata->rebuild_cd;before_nelts=g_hashmap.metadata->nelts;};
+ auto snap_after=[&](){after_cd=g_hashmap.metadata->rebuild_cd;after_nelts=g_hashmap.metadata->nelts;};
+ auto observe=[&](){
+  expected=oracle.contains(victim);probe=lookup(victim);++watch_checks;
+  if(probe!=(expected?0:QF_DOESNT_EXIST))throw std::runtime_error("victim membership divergence");
+ };
+ auto report=[&](const std::string& status,std::string reason){
+  for(char& c:reason)if(c==','||c=='\n'||c=='\r')c=' ';
+  std::cout<<t.seed<<','<<t.load<<','<<t.sha<<','<<target<<','<<victim<<','<<status<<','<<cycle<<','<<phase<<','<<index<<','<<op<<','<<raw<<','<<probe<<','<<expected<<','<<before_cd<<','<<after_cd<<','<<before_nelts<<','<<after_nelts<<','<<watch_checks<<','<<raw_calls<<','<<reason<<'\n';
+ };
+ try{
+  for(Key k:t.initial){
+   op=k;++index;++raw_calls;raw=hm_insert(&g_hashmap,k,0,flags);
+   if(raw<0||!oracle.insert(k).second)throw std::runtime_error("native build failure");
+  }
+  for(auto& c:t.cycles){
+   ++cycle;
+   if(cycle==target){phase="before_cycle";index=0;op=0;raw=0;snap_before();snap_after();observe();}
+   phase="erase";index=0;
+   for(Key k:c.gone){
+    op=k;++index;snap_before();++raw_calls;raw=hm_remove(&g_hashmap,k,flags);snap_after();
+    if(raw<0||oracle.erase(k)!=1)throw std::runtime_error("native erase failure");
+    if(cycle==target)observe();
+   }
+   phase="insert";index=0;
+   for(Key k:c.added){
+    op=k;++index;snap_before();++raw_calls;raw=hm_insert(&g_hashmap,k,0,flags);snap_after();
+    if(raw<0||!oracle.insert(k).second)throw std::runtime_error("native insert failure");
+    if(cycle==target)observe();
+   }
+   phase="hit";index=0;
+   for(Key k:c.hits){op=k;++index;raw=lookup(k);if(raw!=0||!oracle.contains(k))throw std::runtime_error("native hit failure");}
+   phase="miss";index=0;
+   for(Key k:c.misses){op=k;++index;raw=lookup(k);if(raw!=QF_DOESNT_EXIST||oracle.contains(k))throw std::runtime_error("native miss failure");}
+   phase="full_scan";index=0;
+   for(Key k:oracle){op=k;++index;raw=lookup(k);if(raw!=0)throw std::runtime_error("native live-key scan failure");}
+   if(cycle==target){phase="complete_target";index=0;op=0;report("complete_target","");return;}
+  }
+ }catch(const std::exception& e){report("failure",e.what());}
+}
+
 int main(int argc,char**argv){try{
+ if(argc==5&&std::strcmp(argv[1],"watch_native")==0){watch_native(load_trace(argv[2]),std::stoull(argv[3]),std::stoull(argv[4]));return 0;}
  if(argc==4&&std::strcmp(argv[1],"diagnostic")==0){diagnostic(argv[2],load_trace(argv[3]));return 0;}
  if(argc>=2 && std::strcmp(argv[1],"generate")==0){generate(argc,argv);return 0;}
  if(argc!=4||(std::strcmp(argv[1],"run")!=0&&std::strcmp(argv[1],"run_static")!=0))throw std::runtime_error("usage: generate capacity pct seed cycles queries file | run[_static] algorithm trace.bin");
