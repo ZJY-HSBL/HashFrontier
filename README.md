@@ -4,6 +4,12 @@
 
 [Releases](https://github.com/ZJY-HSBL/HashFrontier/releases)
 
+## v0.43.0：TRHM 原生 API 异常定位
+
+3/3 TRHM 高负载轨迹通过原生接口复现查询异常，3/3 GZHM 对照完成相同目标轮次。种子101/102定位到第124/128轮的第2582/2557次插入后，仍有效的键立即不可查询；种子103在第134轮全表扫描发现另一异常键。原作者核心未修改，不能认定物理丢失或论文理论错误。
+
+[报告](docs/NATIVE-WATCH-v0.43.0.md) · [原始数据](results/v0.43.0-native-watch/) · [云端实验](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/48764627185) · [后续验收路线](docs/NEXT-RESEARCH-GATES-v0.43.0.md)
+
 ## v0.42.0：异常轨迹重放
 
 9/9原失败复现，2/2正常对照完成320轮，原始轨迹SHA-256全部一致。Basic Bubble-up 85%首次异常第30–34轮、95%第7–8轮；作者TRHM 95%第124–134轮出现查询异常。仅定位首次可观测异常，不归因于论文理论，不修改作者算法。

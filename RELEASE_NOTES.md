@@ -1,13 +1,15 @@
-# v0.42.0 — exact trace failure replay
+# v0.43.0 — native TRHM membership divergence localization
 
-## Verified replay results
+[Run 48764627185](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/48764627185) completed successfully. All three TRHM 95% traces still fail using direct hm_* calls, and all three GZHM controls complete the same target-cycle prefix. The regenerated traces match the archived hashes. The author core remains unchanged. AMD EPYC 9V74 runner; no timing comparison.
 
-[Run 46602814590](https://github.com/ZJY-HSBL/HashFrontier/actions/runs/46602814590) succeeded and archived 11 cases. All nine formerly failing cases reproduced a failure; both formerly passing controls completed 320 cycles. All regenerated trace SHA-256s match the archived v0.40.0 manifest. Source core hashes match the long-trace campaign. Replay environment Intel Xeon 6975P-C rather than AMD EPYC 7763. No timing comparison.
+| Seed | TRHM cycle | First detected phase | Operation index | Native mutation/lookup return | Monitored victim lookup |
+|---:|---:|---|---:|---:|---:|
+| 101 | 124 | insert | 2582 | 393 | -3 |
+| 102 | 128 | insert | 2557 | 764 | -3 |
+| 103 | 134 | full_scan | 239 | -3 | 0 |
 
-| Algorithm | Load | Seed 101 first observed cycle | Seed 102 | Seed 103 |
-|---|---:|---:|---:|---:|
-| Basic Bubble-up | 85% | 30 | 32 | 34 |
-| Basic Bubble-up | 95% | 8 | 7 | 8 |
-| Author TRHM | 95% | 124 | 128 | 134 |
+For seed 101, insertion of 6373561984789362019 is followed by failure to retrieve the still-live 6406072157668714144. The insertion returns 393 and the element count changes 61728 to 61729. Seed 102: insertion of 16699921581279177646 is followed by failed lookup of still-live 16739276588538607410; insertion returns 764 and element count 61703 to 61704. Previous watch checks succeeded. For seed 103, the monitored victim remains retrievable through the target-cycle mutations, but full scan finds a different still-live key (3532237955867143411) with native status -3. Therefore only two cases have a localized mutation boundary; the third is not localized. All three controls complete through their target cycles, not an additional 320-cycle run.
 
-Basic failures all during insertion, core eviction limit. TRHM 101: full scan lost key 6406072157668714144; 102: first sampled hit 16739276588538607410; 103: eighteenth sampled hit 3596556110775887837. Seed 103's original run detected a loss in the full scan rather than sampled hit; failure reproducibility does not mean identical first observed phase across runners. The two controls were Basic 70% seed 101 and TRHM 85% seed 101. No changes to author code or eviction limits. These are observations of implementations and adapter behavior, not a proof against the papers. Raw logs and exact indices are retained in results/v0.42.0-failure-replay. Next inspect raw native return codes (the original author wrapper normalizes most lookup/remove statuses) and track the missing key around the first observed cycle. Partner Hashing is still partial. No HF-Score.
+The wrapper is not needed to produce these failures: direct qft-backed hm_lookup returns QF_DOESNT_EXIST (-3), even though the key is in the reference set. This shows lookup-level divergence, not necessarily physical loss of the key. Extra watch reads change the observation sequence; earlier exact replay established failure reproducibility separately. No causal claim about rebuilds, tombstones, block offsets or the theoretical algorithm. The countdown was zero before/after the two localized mutations; this is not evidence that a rebuild occurred. No code fix to authors' core, no formal L3 or HF-Score.
+
+[Raw CSV](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.43.0-native-watch/watch.csv) · [Audit](https://github.com/ZJY-HSBL/HashFrontier/blob/main/results/v0.43.0-native-watch/audit.json) · [Original source commit](https://github.com/saltsystemslab/ZombieHT/tree/5064a381fd3b7a540594fadd6f7595fdcc748a6c)
